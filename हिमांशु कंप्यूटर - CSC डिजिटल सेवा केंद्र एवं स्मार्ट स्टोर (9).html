@@ -1,0 +1,2401 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>हिमांशु कंप्यूटर — CSC डिजिटल सेवा केंद्र एवं स्मार्ट स्टोर</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Noto Sans Devanagari & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        portalBg: '#F4F6FB',
+                        indigoBrand: '#3730A3',
+                        indigoAccent: '#4F46E5',
+                        emeraldWa: '#059669',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+            background-color: #F4F6FB;
+            color: #0F172A;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        .ai-orb {
+            background: linear-gradient(135deg, #38bdf8, #818cf8, #34d399);
+        }
+        .ai-orb.speaking {
+            animation: orbPulse 1.1s ease-in-out infinite;
+        }
+        @keyframes orbPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); }
+            50% { transform: scale(1.08); box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.12); }
+        }
+
+        .tab-view {
+            animation: fadeInTab 0.18s ease-out;
+        }
+        @keyframes fadeInTab {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24">
+
+    <!-- =========================================================
+         TOP STICKY HEADER + SLIM AI VOICE BAR
+         ========================================================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <!-- Brand Row -->
+        <div class="max-w-5xl mx-auto px-3.5 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <!-- Secret Login Trigger (HC Badge) -->
+                <button id="secretLogoBtn" type="button" onclick="openSecretLogin()" class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-800 to-blue-600 flex items-center justify-center text-white font-extrabold text-sm shadow-sm shrink-0 select-none focus:outline-none" title="हिमांशु कंप्यूटर">
+                    HC
+                </button>
+                <div onclick="switchPage('home')" class="cursor-pointer min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h1 id="uiShopName" class="text-sm sm:text-lg font-extrabold text-slate-900 truncate leading-none">हिमांशु कंप्यूटर</h1>
+                        <span class="bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0">
+                            CSC केंद्र
+                        </span>
+                    </div>
+                    <p id="uiShopTagline" class="text-[10px] sm:text-xs text-slate-500 mt-0.5 truncate">सुहास, कोरांव, प्रयागराज • पैन-इंडिया कूरियर सुविधा</p>
+                </div>
+            </div>
+
+            <a id="headerWaBtn" href="https://wa.me/919935812701?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B9%E0%A4%BF%E0%A4%AE%E0%A4%BE%E0%A4%82%E0%A4%B6%E0%A5%81%20%E0%A4%95%E0%A4%82%E0%A4%AA%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%9F%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener" class="flex items-center gap-1.5 bg-emeraldWa hover:bg-emerald-700 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs shadow-sm transition shrink-0">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span id="uiHeaderPhone">9935812701</span>
+            </a>
+        </div>
+
+        <!-- SLIM AI VOICE BAR -->
+        <div class="bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-900 text-white border-t border-indigo-800/60">
+            <div class="max-w-5xl mx-auto px-3.5 py-1.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                    <div id="aiVoiceOrb" class="w-6 h-6 rounded-full ai-orb flex items-center justify-center shrink-0">
+                        <i id="aiVoiceIcon" class="fa-solid fa-volume-high text-[10px] text-slate-950"></i>
+                    </div>
+                    <span class="shrink-0 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/30">
+                        AI वॉइस
+                    </span>
+                    <p id="aiVoiceCaption" class="text-[11px] sm:text-xs text-slate-100 font-medium truncate">
+                        नमस्ते! हिमांशु कंप्यूटर में स्वागत है — जानकारी सुनने के लिए ‘सुनें’ दबाएं
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button id="voicePlayPauseBtn" type="button" onclick="AiVoiceEngine.togglePlayPause()" class="bg-sky-400 hover:bg-sky-300 text-slate-950 text-[11px] font-extrabold px-2.5 py-1 rounded-lg transition flex items-center gap-1 shadow-sm">
+                        <i id="voicePlayPauseIcon" class="fa-solid fa-play"></i>
+                        <span id="voicePlayPauseText">सुनें</span>
+                    </button>
+
+                    <button type="button" onclick="openAskAssistantModal()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold px-2.5 py-1 rounded-lg transition flex items-center gap-1 shadow-sm">
+                        <i class="fa-solid fa-microphone"></i>
+                        <span>पूछें</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         MAIN CONTENT (6 CLEAN PAGES / TABS)
+         ========================================================= -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-3.5 sm:px-4 pt-4">
+
+        <!-- ---------------------------------------------------------
+             TAB 1: HOME
+             --------------------------------------------------------- -->
+        <section id="screen-home" class="tab-view space-y-4">
+
+            <!-- TOP DYNAMIC HERO HIGHLIGHT CARD (SYNCED WITH SECRET ADMIN PANEL) -->
+            <div class="rounded-3xl bg-gradient-to-br from-amber-50 via-orange-50 to-white border-2 border-amber-400 p-4 sm:p-6 shadow-md">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <span class="inline-flex items-center gap-1.5 bg-amber-500 text-white text-[11px] sm:text-xs font-extrabold px-3 py-1 rounded-full shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                        <span id="heroBadgeText">आवेदन शुरू • मुख्य योजना</span>
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <span id="heroPriceBadge" class="bg-indigo-900 text-white text-xs font-extrabold px-3 py-1 rounded-xl">
+                            शुल्क: ₹70
+                        </span>
+                        <button type="button" onclick="speakHeroFeatured()" class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-extrabold px-3 py-1 rounded-xl transition">
+                            <i class="fa-solid fa-volume-high text-amber-600"></i>
+                            <span>सुनें</span>
+                        </button>
+                    </div>
+                </div>
+
+                <h2 id="heroTitleText" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
+                    CM-KAMAL महिला लाभ योजना
+                </h2>
+                <p id="heroSloganText" class="text-xs sm:text-sm text-slate-700 font-semibold mt-1">
+                    मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना: पात्र महिलाओं को ₹20,000 अनुदान (₹10,000 की 2 किस्तों में) तथा स्वरोजगार हेतु ₹5 से ₹10 लाख तक ब्याज-मुक्त ऋण सहायता
+                </p>
+
+                <!-- Dynamic Mandatory Documents Grid -->
+                <div class="bg-white border border-emerald-200 rounded-2xl p-3.5 mt-3 shadow-sm">
+                    <div class="text-xs font-extrabold text-emerald-800 mb-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                        <span>आवश्यक दस्तावेज़ सूची:</span>
+                    </div>
+                    <div id="heroDocsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-700 font-medium"></div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 mt-4">
+                    <button type="button" onclick="openHeroFeaturedDetail()" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-extrabold text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-file-lines text-indigo-600 mr-1"></i> जरूरी कागज़ात देखें
+                    </button>
+                    <button id="heroBookBtn" type="button" onclick="bookHeroFeatured()" class="px-4 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+                        <i class="fa-solid fa-indian-rupee-sign mr-1"></i> अभी आवेदन करें (₹70)
+                    </button>
+                    <a id="heroWaBtn" href="https://wa.me/919935812701" target="_blank" rel="noopener" class="flex items-center gap-1.5 bg-emeraldWa hover:bg-emerald-700 text-white font-extrabold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm transition">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- INSTANT MOBILE RECHARGE SECTION ON HOME PAGE -->
+            <div id="homeMobileRechargeCard" class="rounded-3xl bg-white border-2 border-indigo-200 p-4 sm:p-5 shadow-md space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <div class="w-9 h-9 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-base shrink-0">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">तुरंत मोबाइल रिचार्ज (Airtel / Jio / Vi)</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-500">नंबर, SIM कंपनी और प्लान राशि भरें — फिर QR पेमेंट से रिचार्ज पाएं</p>
+                        </div>
+                    </div>
+                    <span id="rechRuleBadge" class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] sm:text-xs font-extrabold px-2.5 py-1 rounded-full">
+                        Airtel ₹0 • Jio/Vi ₹10 Extra
+                    </span>
+                </div>
+
+                <!-- Inputs: Mobile No, SIM Operator, Plan Amount -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">1. मोबाइल नंबर (10 अंक) *</label>
+                        <input id="rechMobileInput" type="tel" inputmode="numeric" maxlength="10" oninput="onRechargeInputChange()" placeholder="जैसे: 9876543210" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-bold text-slate-900 focus:border-indigo-600 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">2. SIM कंपनी चुनें *</label>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button type="button" onclick="selectRechargeSim('Airtel')" data-sim="Airtel" class="sim-pill-btn py-2.5 px-2 rounded-xl border-2 border-indigo-700 bg-indigo-700 text-white text-xs font-extrabold transition">
+                                Airtel
+                            </button>
+                            <button type="button" onclick="selectRechargeSim('Jio')" data-sim="Jio" class="sim-pill-btn py-2.5 px-2 rounded-xl border border-slate-300 bg-slate-50 text-slate-800 text-xs font-extrabold transition">
+                                Jio
+                            </button>
+                            <button type="button" onclick="selectRechargeSim('Vi')" data-sim="Vi" class="sim-pill-btn py-2.5 px-2 rounded-xl border border-slate-300 bg-slate-50 text-slate-800 text-xs font-extrabold transition">
+                                Vi
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">3. प्लान अमाउंट (₹ में) *</label>
+                        <input id="rechPlanInput" type="number" inputmode="numeric" min="10" max="9999" oninput="onRechargeInputChange()" placeholder="जैसे: 299 या 399" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-extrabold text-slate-900 focus:border-indigo-600 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Live Calculation Summary & Proceed Button (QR Hidden Initially) -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div id="rechSummaryText" class="text-xs sm:text-sm font-bold text-slate-700">
+                        SIM: <span class="text-indigo-800 font-extrabold">Airtel</span> • कोई Extra Charge नहीं
+                    </div>
+                    <button type="button" onclick="openRechargePaymentModal()" class="bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm transition shrink-0">
+                        <i class="fa-solid fa-qrcode mr-1.5"></i> पेमेंट QR दिखाएं / Proceed to Pay
+                    </button>
+                </div>
+
+                <p id="rechFormError" class="hidden text-xs text-rose-600 font-bold"></p>
+            </div>
+
+            <!-- 3-STEP HOME-BASED ONLINE & COURIER PROCESS -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                <h3 class="text-xs sm:text-sm font-extrabold text-indigo-900 flex items-center gap-1.5 mb-2.5">
+                    <i class="fa-solid fa-bolt text-amber-500"></i>
+                    <span>घर बैठे ऑनलाइन काम व कूरियर कैसे कराएं? (3 आसान स्टेप)</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                        <span class="inline-block bg-indigo-100 text-indigo-800 text-[10px] font-extrabold px-2 py-0.5 rounded-md mb-1">1. सेवा चुनें व रेट देखें</span>
+                        <div class="text-xs font-extrabold text-slate-900">योजना, प्रमाण पत्र या PVC कार्ड चुनें</div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">जरूरी कागज़ात और कुल शुल्क की जानकारी जांचें।</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                        <span class="inline-block bg-amber-100 text-amber-800 text-[10px] font-extrabold px-2 py-0.5 rounded-md mb-1">2. UPI पेमेंट व UTR दर्ज करें</span>
+                        <div class="text-xs font-extrabold text-slate-900">QR स्कैन कर भुगतान व UTR नंबर डालें</div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">12-अंक का ट्रांजैक्शन नंबर डालकर WhatsApp पर कागज़ भेजें।</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                        <span class="inline-block bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded-md mb-1">3. WhatsApp पर काम या कूरियर पाएं</span>
+                        <div class="text-xs font-extrabold text-slate-900">तुरंत रसीद PDF या घर पर कूरियर पार्सल</div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">ऑनलाइन प्रमाण पत्र WhatsApp पर व PVC कार्ड कूरियर से मिलेगा।</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUICK SERVICE SHORTCUTS -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                <button type="button" onclick="switchPage('schemes')" class="bg-white hover:bg-indigo-50 border border-slate-200 rounded-2xl p-3 text-left shadow-sm transition">
+                    <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-2">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <div class="text-xs font-extrabold text-slate-900">योजनाएं</div>
+                    <div class="text-[10px] text-slate-500 mt-0.5">CM-KAMAL, किसान, पेंशन</div>
+                </button>
+                <button type="button" onclick="switchPage('services')" class="bg-white hover:bg-indigo-50 border border-slate-200 rounded-2xl p-3 text-left shadow-sm transition">
+                    <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-2">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <div class="text-xs font-extrabold text-slate-900">सेवाएं (CSC)</div>
+                    <div class="text-[10px] text-slate-500 mt-0.5">पैन, प्रमाण पत्र, पासपोर्ट</div>
+                </button>
+                <button type="button" onclick="switchPage('store')" class="bg-white hover:bg-indigo-50 border border-slate-200 rounded-2xl p-3 text-left shadow-sm transition">
+                    <div class="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-2">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <div class="text-xs font-extrabold text-slate-900">स्टोर/रिचार्ज</div>
+                    <div class="text-[10px] text-slate-500 mt-0.5">रिचार्ज, PVC कार्ड, चार्जर</div>
+                </button>
+                <button type="button" onclick="switchPage('docs')" class="bg-white hover:bg-indigo-50 border border-slate-200 rounded-2xl p-3 text-left shadow-sm transition">
+                    <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-2">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                    <div class="text-xs font-extrabold text-slate-900">दस्तावेज़</div>
+                    <div class="text-[10px] text-slate-500 mt-0.5">सभी जरूरी कागज़ात सूची</div>
+                </button>
+                <button type="button" onclick="switchPage('contact')" class="col-span-2 sm:col-span-1 bg-white hover:bg-indigo-50 border border-slate-200 rounded-2xl p-3 text-left shadow-sm transition">
+                    <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-2">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+                    <div class="text-xs font-extrabold text-slate-900">संपर्क</div>
+                    <div class="text-[10px] text-slate-500 mt-0.5">पता, समय व WhatsApp</div>
+                </button>
+            </div>
+
+            <!-- SLOGAN STRIPS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="bg-white rounded-2xl px-4 py-3 border border-slate-200 border-l-4 border-l-indigo-600 shadow-sm">
+                    <p id="uiSlogan1" class="text-xs sm:text-sm font-extrabold text-slate-900">“गाँव की हर योजना और डिजिटल सेवा, अब एक क्लिक और घर बैठे उपलब्ध”</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">सही दस्तावेज़ सूची व स्पष्ट शुल्क के साथ</p>
+                </div>
+                <div class="bg-white rounded-2xl px-4 py-3 border border-slate-200 border-l-4 border-l-emerald-600 shadow-sm">
+                    <p id="uiSlogan2" class="text-xs sm:text-sm font-extrabold text-slate-900">“WhatsApp पर दस्तावेज़ भेजें, ऑनलाइन प्रमाण पत्र या PVC कूरियर पाएं”</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">उत्तर प्रदेश व अन्य राज्यों में स्पीड कूरियर सुविधा</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------------------------------------------------------
+             TAB 2: GOVERNMENT SCHEMES
+             --------------------------------------------------------- -->
+        <section id="screen-schemes" class="tab-view hidden space-y-3.5">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <span class="text-[11px] font-extrabold text-amber-700">उत्तर प्रदेश व केंद्र सरकार योजनाएं</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">सरकारी योजनाएं व आवेदन सुविधा</h2>
+                </div>
+                <span class="text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-xl">
+                    घर बैठे कागज़ भेजकर आवेदन कराएं
+                </span>
+            </div>
+            <div id="grid-schemes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </section>
+
+        <!-- ---------------------------------------------------------
+             TAB 3: CSC & BANKING SERVICES
+             --------------------------------------------------------- -->
+        <section id="screen-services" class="tab-view hidden space-y-3.5">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <span class="text-[11px] font-extrabold text-indigo-700">जन सेवा केंद्र (CSC) एवं बैंकिंग</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">प्रमाण पत्र, पैन, पासपोर्ट व बैंकिंग सेवाएं</h2>
+                </div>
+                <span class="text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 px-3 py-1 rounded-xl">
+                    स्पष्ट शुल्क व त्वरित रसीद
+                </span>
+            </div>
+            <div id="grid-services" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </section>
+
+        <!-- ---------------------------------------------------------
+             TAB 4: STORE, MOBILE RECHARGE & PVC COURIER
+             --------------------------------------------------------- -->
+        <section id="screen-store" class="tab-view hidden space-y-3.5">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <span class="text-[11px] font-extrabold text-purple-700">हिमांशु स्मार्ट स्टोर व कूरियर केंद्र</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">मोबाइल रिचार्ज, PVC कार्ड कूरियर व एक्सेसरीज़</h2>
+                </div>
+                <button type="button" onclick="jumpToMobileRecharge()" class="text-xs font-extrabold bg-indigo-700 hover:bg-indigo-800 text-white px-3.5 py-2 rounded-xl transition">
+                    <i class="fa-solid fa-mobile-screen-button mr-1"></i> तुरंत रिचार्ज फॉर्म खोलें
+                </button>
+            </div>
+
+            <!-- PVC Courier Quick Selector -->
+            <div class="bg-gradient-to-r from-indigo-900 to-blue-800 text-white rounded-2xl p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wide text-sky-200">पैन-इंडिया कूरियर सुविधा</span>
+                        <h3 class="text-base sm:text-lg font-extrabold">प्लास्टिक PVC कार्ड प्रिंटिंग (₹80 दुकान / ₹130 कूरियर)</h3>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <select id="pvcCardChoice" onchange="updatePvcCourierBtn()" class="bg-white text-slate-900 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold focus:outline-none">
+                        <option value="आधार PVC कार्ड">आधार PVC कार्ड</option>
+                        <option value="पैन (PAN) PVC कार्ड">पैन (PAN) PVC कार्ड</option>
+                        <option value="वोटर ID PVC कार्ड">वोटर ID PVC कार्ड</option>
+                        <option value="आयुष्मान PVC कार्ड">आयुष्मान PVC कार्ड</option>
+                        <option value="ई-श्रम PVC कार्ड">ई-श्रम PVC कार्ड</option>
+                        <option value="ड्राइविंग लाइसेंस PVC कार्ड">ड्राइविंग लाइसेंस PVC कार्ड</option>
+                    </select>
+                    <select id="pvcZoneChoice" onchange="updatePvcCourierBtn()" class="bg-white text-slate-900 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold focus:outline-none">
+                        <option value="80">दुकान से प्राप्त करें (सुहास, कोरांव) — ₹80</option>
+                        <option value="130" selected>पूरे UP या अन्य राज्य में कूरियर सहित — ₹130</option>
+                    </select>
+                    <button type="button" onclick="openPvcQuickBooking()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-2 px-4 rounded-xl text-xs sm:text-sm transition">
+                        <span id="pvcQuickBtnLabel">अभी ऑर्डर करें (₹130)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="grid-store" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </section>
+
+        <!-- ---------------------------------------------------------
+             TAB 5: DOCUMENTS CHECKLIST DIRECTORY
+             --------------------------------------------------------- -->
+        <section id="screen-docs" class="tab-view hidden space-y-3.5">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <span class="text-[11px] font-extrabold text-sky-700">आवेदन से पहले तैयारी</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">प्रमुख योजनाओं व सेवाओं के जरूरी दस्तावेज़</h2>
+                </div>
+                <span class="text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200 px-3 py-1 rounded-xl">
+                    साफ फोटो WhatsApp पर भेजें
+                </span>
+            </div>
+            <div id="docsDirectoryContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- ---------------------------------------------------------
+             TAB 6: CONTACT & SHOP INFO
+             --------------------------------------------------------- -->
+        <section id="screen-contact" class="tab-view hidden space-y-3.5">
+            <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                    <div>
+                        <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">प्रमाणित जन सेवा केंद्र (CSC)</span>
+                        <h2 id="contactShopName" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">हिमांशु कंप्यूटर — CSC डिजिटल सेवा केंद्र एवं स्मार्ट स्टोर</h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1">
+                        <div class="font-extrabold text-indigo-800"><i class="fa-solid fa-location-dot text-rose-500 mr-1.5"></i> केंद्र का पता:</div>
+                        <p id="contactAddressText" class="text-slate-700 font-semibold">सुहास, कोरांव, प्रयागराज (उत्तर प्रदेश) • समय: सुबह 9:00 से रात 8:00 बजे तक</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1">
+                        <div class="font-extrabold text-emerald-800"><i class="fa-brands fa-whatsapp text-emerald-600 mr-1.5"></i> WhatsApp एवं हेल्पलाइन:</div>
+                        <p id="contactPhoneText" class="text-slate-900 font-extrabold text-base">9935812701</p>
+                        <p class="text-[11px] text-slate-500">ऑनलाइन फॉर्म, प्रमाण पत्र और PVC कार्ड कूरियर के लिए दस्तावेज़ भेजें।</p>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 font-semibold">
+                    <i class="fa-solid fa-circle-info mr-1 text-amber-600"></i>
+                    <strong>नोट:</strong> आधार से नकद निकासी व बायोमेट्रिक बैंकिंग सेवाओं के लिए ग्राहक को स्वयं सुहास, कोरांव स्थित केंद्र पर आना अनिवार्य है।
+                </div>
+
+                <div class="flex flex-wrap gap-2.5">
+                    <a id="contactDirectWaBtn" href="https://wa.me/919935812701" target="_blank" rel="noopener" class="flex-1 flex items-center justify-center gap-2 bg-emeraldWa hover:bg-emerald-700 text-white font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm shadow transition">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>WhatsApp पर अभी बात करें</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         MODAL 1: ASK AI ASSISTANT MODAL
+         ========================================================= -->
+    <div id="askAssistantModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 border border-slate-200 space-y-3.5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full ai-orb flex items-center justify-center text-slate-950 text-xs">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900">AI वॉइस सहायक से पूछें</h3>
+                </div>
+                <button type="button" onclick="closeAskAssistantModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="askAnswerBox" class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                नमस्ते! आप बोलकर या लिखकर किसी भी योजना, दस्तावेज़, शुल्क, मोबाइल रिचार्ज या PVC कूरियर के बारे में पूछ सकते हैं।
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="askModalMicBtn" type="button" onclick="AiVoiceEngine.startSingleMicCapture()" class="flex-1 flex items-center justify-center gap-2 bg-emeraldWa hover:bg-emerald-700 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow-sm transition">
+                    <i class="fa-solid fa-microphone"></i>
+                    <span id="askModalMicLabel">माइक दबाकर बोलें</span>
+                </button>
+            </div>
+
+            <form onsubmit="handleAskModalTextSubmit(event)" class="flex items-center gap-2">
+                <input id="askModalTextInput" type="text" placeholder="या यहाँ अपना सवाल लिखें..." class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-indigo-600 focus:outline-none">
+                <button type="submit" class="bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm">
+                    पूछें
+                </button>
+            </form>
+
+            <div class="flex flex-wrap gap-1.5 pt-1">
+                <button type="button" onclick="AiVoiceEngine.answerUserQuery('मुख्य योजना क्या है और इसमें क्या दस्तावेज़ लगेंगे?')" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-bold px-2.5 py-1 rounded-full">
+                    मुख्य योजना व कागज़ात?
+                </button>
+                <button type="button" onclick="AiVoiceEngine.answerUserQuery('पैन कार्ड कितने में और कैसे बनेगा?')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold px-2.5 py-1 rounded-full">
+                    पैन कार्ड शुल्क व कागज़ात?
+                </button>
+                <button type="button" onclick="AiVoiceEngine.answerUserQuery('मोबाइल रिचार्ज कैसे होगा?')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold px-2.5 py-1 rounded-full">
+                    मोबाइल रिचार्ज नियम?
+                </button>
+                <button type="button" onclick="AiVoiceEngine.answerUserQuery('PVC कार्ड कूरियर से घर कैसे मंगवाएं?')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold px-2.5 py-1 rounded-full">
+                    PVC कूरियर प्रक्रिया?
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 2: SERVICE / PRODUCT DETAILS MODAL
+         ========================================================= -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 border border-slate-200 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
+                <div>
+                    <span id="detailBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">विवरण</span>
+                    <h3 id="detailTitle" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1"></h3>
+                </div>
+                <button type="button" onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div>
+                <div id="detailListHeading" class="text-xs font-extrabold text-indigo-800 mb-1.5">जरूरी कागज़ात:</div>
+                <ul id="detailListItems" class="space-y-1.5 text-xs sm:text-sm text-slate-700"></ul>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1">
+                <div class="text-xs font-extrabold text-slate-900">प्रक्रिया एवं जानकारी:</div>
+                <p id="detailSteps" class="text-xs text-slate-600 leading-relaxed"></p>
+            </div>
+
+            <div class="flex items-center gap-2 pt-1">
+                <button id="detailSpeakBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition">
+                    <i class="fa-solid fa-volume-high text-indigo-600 mr-1"></i> सुनें
+                </button>
+                <button id="detailActionBtn" type="button" class="flex-1 flex items-center justify-center gap-2 bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs sm:text-sm transition">
+                    <span id="detailActionLabel">अभी ऑर्डर / बुक करें</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 3: VERIFIED PREPAID UPI / QR + UTR BOOKING MODAL
+         ========================================================= -->
+    <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 border border-slate-200 space-y-3.5 shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
+                <div>
+                    <span id="bookModalTag" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        सत्यापित बुकिंग (UPI / QR)
+                    </span>
+                    <h3 id="bookItemName" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">सेवा बुकिंग</h3>
+                    <p id="bookBreakupSubtext" class="hidden text-xs font-bold text-amber-800 mt-0.5"></p>
+                </div>
+                <button type="button" onclick="closeBookingModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- UPI ID & Dynamic QR Display -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div class="space-y-1 min-w-0 flex-1">
+                    <div class="text-[11px] text-slate-500 font-semibold">कुल देय राशि:</div>
+                    <div id="bookAmountDisplay" class="text-xl font-extrabold text-indigo-800">₹70</div>
+                    <div class="text-xs text-slate-700 font-semibold truncate">
+                        UPI ID: <span id="shopUpiText" class="text-indigo-700 font-extrabold">9935812701@ybl</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                        <button type="button" onclick="copyShopUpi()" class="inline-flex items-center gap-1 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                            <i class="fa-regular fa-copy"></i> <span id="copyUpiBtnText">UPI कॉपी</span>
+                        </button>
+                        <a id="directUpiAppLink" href="#" class="inline-flex items-center gap-1 bg-indigo-700 hover:bg-indigo-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                            <i class="fa-solid fa-mobile-screen-button"></i> <span>UPI ऐप खोलें</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white p-2 rounded-xl border border-slate-200 shrink-0 text-center">
+                    <img id="bookingQrImage" src="" alt="Shop UPI QR" class="w-24 h-24 object-contain mx-auto">
+                    <div id="bookingQrCaption" class="text-[9px] font-extrabold text-slate-700 mt-0.5">Scan & Pay</div>
+                </div>
+            </div>
+
+            <!-- Customer Details & 12-Digit UTR Verification -->
+            <form onsubmit="submitVerifiedBooking(event)" class="space-y-2.5">
+                <div id="bookNameFieldWrap">
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">ग्राहक का नाम *</label>
+                    <input id="bookCustName" type="text" placeholder="पूरा नाम लिखें" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-indigo-600 focus:outline-none">
+                </div>
+                <div id="bookAddrFieldWrap">
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">मोबाइल नंबर व गाँव / कूरियर पता *</label>
+                    <input id="bookCustAddress" type="text" placeholder="जैसे: 98XXXXXXXX, ग्राम/मोहल्ला, जिला, पिनकोड" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-indigo-600 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-amber-800 mb-1">12-अंक का UTR / ट्रांजैक्शन नंबर *</label>
+                    <input id="bookUtrNumber" type="text" required minlength="6" placeholder="UPI भुगतान के बाद 12-अंक का UTR नंबर डालें" class="w-full bg-amber-50/70 border border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-amber-600 focus:outline-none">
+                </div>
+
+                <p id="bookingFormErr" class="hidden text-xs text-rose-600 font-bold"></p>
+
+                <button type="submit" class="w-full flex items-center justify-center gap-2 bg-emeraldWa hover:bg-emerald-700 text-white font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm shadow transition">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>PAID विवरण के साथ WhatsApp पर भेजें</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 4: SECRET LOGIN MODAL (Triggered by clicking 'HC' logo)
+         ========================================================= -->
+    <div id="secretLoginModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-5 border border-slate-200 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-xl bg-indigo-900 text-white font-extrabold text-xs flex items-center justify-center">HC</div>
+                    <h3 class="text-base font-extrabold text-slate-900">केंद्र नियंत्रण लॉगिन</h3>
+                </div>
+                <button type="button" onclick="closeSecretLogin()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleSecretLoginSubmit(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">User ID</label>
+                    <input id="secUid" type="text" required autocomplete="off" placeholder="User ID दर्ज करें" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                    <input id="secPwd" type="password" required placeholder="Password दर्ज करें" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none">
+                </div>
+                <p id="secLoginErr" class="hidden text-xs text-rose-600 font-bold">गलत User ID या Password!</p>
+                <button type="submit" class="w-full bg-indigo-800 hover:bg-indigo-900 text-white font-extrabold py-2.5 rounded-xl text-sm transition">
+                    लॉगिन करें
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 5: OWNER CONTROL PANEL (WITH HOME FEATURED EDITOR & HTML EXPORT)
+         ========================================================= -->
+    <div id="ownerControlModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-3xl rounded-t-3xl sm:rounded-3xl p-5 border border-slate-200 shadow-2xl max-h-[92vh] flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 shrink-0">
+                <div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900">हिमांशु कंप्यूटर — नियंत्रण पैनल</h3>
+                    <p class="text-[11px] text-slate-500">होम पेज मुख्य योजना, QR कोड, शुल्क व सभी सेवाएं संपादित करें</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="exportStandaloneHtmlFile()" class="bg-emeraldWa hover:bg-emerald-700 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i>
+                        <span>अपडेटेड HTML डाउनलोड करें</span>
+                    </button>
+                    <button type="button" onclick="closeOwnerControl()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 hover:text-slate-950 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sub-Tabs -->
+            <div class="flex items-center gap-1.5 py-2.5 border-b border-slate-200 overflow-x-auto no-scrollbar shrink-0">
+                <button type="button" onclick="switchOwnerTab('hero')" data-otab="hero" class="otab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-700 text-white">1. होम पेज मुख्य योजना</button>
+                <button type="button" onclick="switchOwnerTab('qr')" data-otab="qr" class="otab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">2. QR, UPI व रिचार्ज</button>
+                <button type="button" onclick="switchOwnerTab('services')" data-otab="services" class="otab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">3. रेट व सेवाएं एडिट</button>
+                <button type="button" onclick="switchOwnerTab('texts')" data-otab="texts" class="otab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">4. टेक्स्ट व AI वॉइस</button>
+                <button type="button" onclick="switchOwnerTab('add')" data-otab="add" class="otab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">5. नई सेवा जोड़ें</button>
+            </div>
+
+            <!-- Scrollable Body -->
+            <div class="flex-1 overflow-y-auto py-3.5 space-y-4">
+
+                <!-- Tab 1: HOME PAGE FEATURED SCHEME CONTROLLER -->
+                <div id="otab-hero" class="otab-pane space-y-3">
+                    <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3 space-y-2">
+                        <label class="block text-xs font-extrabold text-amber-900">
+                            किसी मौजूदा योजना / सेवा से होम पेज मुख्य कार्ड भरें (वैकल्पिक शॉर्टकट):
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <select id="ctrlHeroSourceSelect" onchange="loadHeroFieldsFromCatalog()" class="flex-1 bg-white border border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-slate-900"></select>
+                        </div>
+                        <p class="text-[11px] text-amber-800">
+                            चुनने पर नीचे दिए गए सभी बॉक्स (नाम, विवरण, शुल्क व दस्तावेज़) अपने आप भर जाएंगे — और यदि आप उस सेवा को अंदर से एडिट करेंगे तो होम पेज कार्ड भी अपने आप अपडेट होगा।
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ऊपर का बैज टेक्स्ट (जैसे: आवेदन शुरू • मुख्य योजना)</label>
+                            <input id="ctrlHeroBadge" type="text" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">फाइनल शुल्क (₹ में)</label>
+                            <input id="ctrlHeroPrice" type="number" min="0" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-extrabold text-indigo-800">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">मुख्य योजना का नाम / शीर्षक *</label>
+                        <input id="ctrlHeroTitle" type="text" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-slate-900">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">योजना का मुख्य स्लोगन व विवरण *</label>
+                        <textarea id="ctrlHeroSlogan" rows="2" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-indigo-800 mb-1">होम पेज पर दिखने वाले जरूरी दस्तावेज़ (हर लाइन में एक दस्तावेज़ लिखें)</label>
+                        <textarea id="ctrlHeroDocs" rows="5" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900"></textarea>
+                    </div>
+
+                    <button type="button" onclick="saveAdminHeroFeatured()" class="w-full bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold py-2.5 rounded-xl text-sm shadow-sm">
+                        होम पेज मुख्य योजना अपडेट करें
+                    </button>
+                </div>
+
+                <!-- Tab 2: QR, UPI & Recharge Extra -->
+                <div id="otab-qr" class="otab-pane hidden space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">आपकी असली UPI ID</label>
+                            <input id="ctrlUpiId" type="text" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp नंबर (10 अंक)</label>
+                            <input id="ctrlWhatsapp" type="text" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Jio / Vi रिचार्ज Extra Charge (₹ में)</label>
+                        <input id="ctrlRechExtra" type="number" min="0" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-indigo-800 mb-1">अपने PhonePe / GPay / Paytm दुकान का असली QR फोटो अपलोड करें</label>
+                        <input type="file" accept="image/*" onchange="handleAdminQrUpload(event)" class="w-full text-xs text-slate-700 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-indigo-700 file:text-white">
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-extrabold text-slate-800">वर्तमान सक्रिय QR प्रीव्यू</div>
+                            <p class="text-[11px] text-slate-500 mt-0.5">नोट: सभी ग्राहकों के लिए स्थायी करने हेतु ऊपर से "अपडेटेड HTML डाउनलोड करें" दबाकर GitHub पर अपलोड करें।</p>
+                            <button type="button" onclick="clearAdminQrUpload()" class="text-[11px] text-rose-600 font-bold underline mt-1">अपलोड फोटो हटाएं (UPI ऑटो QR रखें)</button>
+                        </div>
+                        <div class="bg-white p-2 rounded-xl border border-slate-200 shrink-0">
+                            <img id="ctrlQrPreview" src="" alt="Shop QR" class="w-24 h-24 object-contain">
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="saveAdminGeneral()" class="w-full bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold py-2.5 rounded-xl text-sm">
+                        QR व नंबर सेव करें
+                    </button>
+                </div>
+
+                <!-- Tab 3: Edit Services & Prices -->
+                <div id="otab-services" class="otab-pane hidden space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <select id="ctrlCategoryFilter" onchange="renderAdminServiceEditor()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900">
+                            <option value="schemes">योजनाएं</option>
+                            <option value="services">सेवाएं (CSC व बैंक)</option>
+                            <option value="store">स्टोर व PVC कार्ड</option>
+                        </select>
+                        <button type="button" onclick="resetSiteToFactoryDefault()" class="text-xs font-bold text-rose-600 hover:underline">
+                            डिफ़ॉल्ट डेटा रीसेट करें
+                        </button>
+                    </div>
+                    <div id="adminServiceListContainer" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Tab 4: Texts & AI Voice -->
+                <div id="otab-texts" class="otab-pane hidden space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">दुकान का नाम</label>
+                            <input id="ctrlShopName" type="text" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">पता व समय</label>
+                            <input id="ctrlShopAddress" type="text" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">स्लोगन 1</label>
+                        <input id="ctrlSlogan1" type="text" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">स्लोगन 2</label>
+                        <input id="ctrlSlogan2" type="text" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-indigo-800 mb-1">AI वॉइस स्वागत संदेश (वेबसाइट खुलते ही बोला जाने वाला टेक्स्ट)</label>
+                        <textarea id="ctrlWelcomeScript" rows="4" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">AI API Key (वैकल्पिक — खाली रखने पर लोकल स्मार्ट AI चलेगी)</label>
+                        <input id="ctrlAiApiKey" type="password" placeholder="AIza..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900">
+                    </div>
+                    <button type="button" onclick="saveAdminTexts()" class="w-full bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold py-2.5 rounded-xl text-sm">
+                        सभी टेक्स्ट व AI वॉइस सेव करें
+                    </button>
+                </div>
+
+                <!-- Tab 5: Add New Service / Product -->
+                <div id="otab-add" class="otab-pane hidden space-y-3">
+                    <form onsubmit="handleAdminAddNew(event)" class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">श्रेणी चुनें</label>
+                                <select id="newItemCat" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900">
+                                    <option value="schemes">योजनाएं</option>
+                                    <option value="services">सेवाएं (CSC)</option>
+                                    <option value="store">स्टोर व PVC कार्ड</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">फाइनल कुल शुल्क (₹ में)</label>
+                                <input id="newItemPrice" type="number" required value="80" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">सेवा या प्रोडक्ट का नाम *</label>
+                            <input id="newItemTitle" type="text" required placeholder="जैसे: नया जन्म प्रमाण पत्र या 32GB मेमोरी कार्ड" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">संक्षिप्त विवरण *</label>
+                            <input id="newItemDesc" type="text" required placeholder="मुख्य जानकारी लिखें" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">जरूरी कागज़ात या विवरण (हर लाइन में एक पॉइंट)</label>
+                            <textarea id="newItemDocs" rows="3" placeholder="आधार कार्ड&#10;पासपोर्ट फोटो&#10;मोबाइल नंबर" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-emeraldWa hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm">
+                            + नई सेवा / प्रोडक्ट जोड़ें
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         BOTTOM 6-TAB MOBILE-FIRST NAVIGATION BAR
+         ========================================================= -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-lg">
+        <div class="max-w-5xl mx-auto grid grid-cols-6 py-1.5 px-1">
+            <button type="button" onclick="switchPage('home')" data-nav="home" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-indigo-700 bg-indigo-50 transition">
+                <i class="fa-solid fa-house text-sm sm:text-base"></i>
+                <span class="text-[10px] sm:text-xs font-extrabold mt-0.5">होम</span>
+            </button>
+            <button type="button" onclick="switchPage('schemes')" data-nav="schemes" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:text-slate-900 transition">
+                <i class="fa-solid fa-landmark text-sm sm:text-base"></i>
+                <span class="text-[10px] sm:text-xs font-bold mt-0.5">योजनाएं</span>
+            </button>
+            <button type="button" onclick="switchPage('services')" data-nav="services" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:text-slate-900 transition">
+                <i class="fa-solid fa-file-lines text-sm sm:text-base"></i>
+                <span class="text-[10px] sm:text-xs font-bold mt-0.5">सेवाएं</span>
+            </button>
+            <button type="button" onclick="switchPage('store')" data-nav="store" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:text-slate-900 transition">
+                <i class="fa-solid fa-bag-shopping text-sm sm:text-base"></i>
+                <span class="text-[10px] sm:text-xs font-bold mt-0.5">स्टोर/रिचार्ज</span>
+            </button>
+            <button type="button" onclick="switchPage('docs')" data-nav="docs" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:text-slate-900 transition">
+                <i class="fa-solid fa-folder-open text-sm sm:text-base"></i>
+                <span class="text-[10px] sm:text-xs font-bold mt-0.5">दस्तावेज़</span>
+            </button>
+            <button type="button" onclick="switchPage('contact')" data-nav="contact" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:text-slate-900 transition">
+                <i class="fa-solid fa-phone-volume text-sm sm:text-base"></i>
+                <span class="text-[10px] sm:text-xs font-bold mt-0.5">संपर्क</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         EMBEDDED CONFIGURATION DATA (OVERWRITTEN ON HTML EXPORT)
+         ========================================================= -->
+    <script id="embedded-site-config" type="application/json">
+    {
+        "shopName": "हिमांशु कंप्यूटर",
+        "shopTagline": "सुहास, कोरांव, प्रयागराज • पैन-इंडिया कूरियर सुविधा",
+        "shopAddress": "सुहास, कोरांव, प्रयागराज (उत्तर प्रदेश) • समय: सुबह 9:00 से रात 8:00 बजे तक",
+        "whatsapp": "9935812701",
+        "upiId": "9935812701@ybl",
+        "rechargeExtraCharge": 10,
+        "customQrBase64": "",
+        "aiApiKey": "",
+        "slogan1": "“गाँव की हर योजना और डिजिटल सेवा, अब एक क्लिक और घर बैठे उपलब्ध”",
+        "slogan2": "“WhatsApp पर दस्तावेज़ भेजें, ऑनलाइन प्रमाण पत्र या PVC कूरियर पाएं”",
+        "welcomeScript": "नमस्ते! हिमांशु कंप्यूटर, जन सेवा केंद्र सुहास, कोरांव, प्रयागराज में आपका स्वागत है। सबसे पहले मुख्य सूचना: मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना यानी सी एम कमल योजना के आवेदन शुरू हो गए हैं, जिसमें पात्र महिलाओं को 20 हजार रुपये अनुदान और 5 से 10 लाख रुपये तक ब्याज-मुक्त ऋण सहायता मिलती है। आप बिना दुकान आए घर बैठे व्हाट्सएप 9935812701 पर दस्तावेज़ और यू पी आई से शुल्क भेजकर मुख्य योजना, पैन कार्ड, राशन कार्ड, आय-जाति-निवास प्रमाण पत्र, मोबाइल रिचार्ज और पी वी सी कार्ड कूरियर जैसी सभी सेवाओं का लाभ ले सकते हैं। किसी भी योजना की जानकारी के लिए ऊपर पूछें बटन दबाएं।",
+        "homeFeatured": {
+            "linkedItemId": "cm-kamal",
+            "badge": "आवेदन शुरू • मुख्य योजना",
+            "title": "CM-KAMAL महिला लाभ योजना",
+            "slogan": "मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना: पात्र महिलाओं को ₹20,000 अनुदान (₹10,000 की 2 किस्तों में) तथा स्वरोजगार हेतु ₹5 से ₹10 लाख तक ब्याज-मुक्त ऋण सहायता",
+            "price": 70,
+            "docs": [
+                "आधार कार्ड (मोबाइल नंबर लिंक)",
+                "UP वोटर ID कार्ड (या Form-6 रसीद)",
+                "राशन कार्ड / परिवार ID",
+                "पासपोर्ट फोटो",
+                "बैंक पासबुक",
+                "आधार लिंक मोबाइल नंबर"
+            ]
+        },
+        "catalog": {
+            "schemes": [
+                {
+                    "id": "cm-kamal",
+                    "title": "CM-KAMAL महिला लाभ योजना",
+                    "badge": "आवेदन शुरू • मुख्य योजना",
+                    "price": 70,
+                    "priceLabel": "₹70",
+                    "mode": "service",
+                    "desc": "मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना: पात्र महिलाओं को ₹20,000 अनुदान (₹10,000 की 2 किस्तों में) तथा स्वरोजगार हेतु ₹5 से ₹10 लाख तक ब्याज-मुक्त ऋण सहायता।",
+                    "items": [
+                        "आधार कार्ड (मोबाइल नंबर लिंक)",
+                        "UP वोटर ID कार्ड (या Form-6 रसीद)",
+                        "राशन कार्ड / परिवार ID",
+                        "पासपोर्ट फोटो",
+                        "बैंक पासबुक",
+                        "आधार लिंक मोबाइल नंबर"
+                    ],
+                    "steps": "1. 'अभी आवेदन करें' दबाकर ₹70 भुगतान करें और 12-अंक का UTR नंबर दर्ज करें। 2. WhatsApp 9935812701 पर दस्तावेज़ भेजें, आपका फॉर्म घर बैठे भर दिया जाएगा।"
+                },
+                {
+                    "id": "pm-kisan",
+                    "title": "PM किसान सम्मान निधि (e-KYC / नया आवेदन)",
+                    "badge": "ऑनलाइन सेवा",
+                    "price": 50,
+                    "priceLabel": "₹50",
+                    "mode": "service",
+                    "desc": "नया किसान पंजीकरण, भूमि अंकन, ई-केवाईसी व किस्त स्थिति जांच।",
+                    "items": ["आधार कार्ड (मोबाइल लिंक)", "खतौनी की नकल", "बैंक पासबुक", "मोबाइल नंबर"],
+                    "steps": "1. आधार, खतौनी व बैंक पासबुक की साफ फोटो WhatsApp पर भेजें। 2. पंजीकरण रसीद तुरंत पाएं।"
+                },
+                {
+                    "id": "ayushman",
+                    "title": "आयुष्मान भारत कार्ड (नया / डाउनलोड)",
+                    "badge": "5 लाख मुफ्त इलाज",
+                    "price": 50,
+                    "priceLabel": "₹50",
+                    "mode": "service",
+                    "desc": "परिवार के सदस्यों व वरिष्ठ नागरिकों का आयुष्मान कार्ड आवेदन व डाउनलोड।",
+                    "items": ["आधार कार्ड", "राशन कार्ड या फैमिली ID", "आधार लिंक मोबाइल नंबर"],
+                    "steps": "1. आधार व राशन कार्ड WhatsApp पर भेजें। 2. कार्ड PDF तुरंत पाएं।"
+                },
+                {
+                    "id": "ration",
+                    "title": "राशन कार्ड (नया / यूनिट जोड़ना)",
+                    "badge": "ऑनलाइन सेवा",
+                    "price": 90,
+                    "priceLabel": "₹90",
+                    "mode": "service",
+                    "desc": "नया राशन कार्ड आवेदन, परिवार के सदस्य का नाम जोड़ना व संशोधन।",
+                    "items": ["परिवार के सदस्यों के आधार कार्ड", "महिला मुखिया की फोटो व बैंक पासबुक", "आय प्रमाण पत्र", "मोबाइल नंबर"],
+                    "steps": "1. आधार व आय प्रमाण पत्र भेजें। 2. आवेदन सबमिट कर रसीद पाएं।"
+                },
+                {
+                    "id": "pension",
+                    "title": "वृद्धा, विधवा व दिव्यांग पेंशन",
+                    "badge": "ऑनलाइन सेवा",
+                    "price": 100,
+                    "priceLabel": "₹100",
+                    "mode": "service",
+                    "desc": "वृद्धावस्था, विधवा व दिव्यांग पेंशन का नया आवेदन व KYC।",
+                    "items": ["आधार कार्ड व पासपोर्ट फोटो", "बैंक पासबुक", "आय प्रमाण पत्र", "संबंधित प्रमाण पत्र / मृत्यु प्रमाण"],
+                    "steps": "1. संबंधित दस्तावेज़ WhatsApp पर भेजें। 2. फॉर्म भरकर पंजीकरण संख्या प्राप्त करें।"
+                },
+                {
+                    "id": "eshram",
+                    "title": "ई-श्रम कार्ड पंजीकरण",
+                    "badge": "श्रमिक कार्ड",
+                    "price": 60,
+                    "priceLabel": "₹60",
+                    "mode": "service",
+                    "desc": "ई-श्रम कार्ड पंजीकरण व विवरण अपडेट।",
+                    "items": ["आधार कार्ड (मोबाइल लिंक)", "बैंक पासबुक", "नॉमिनी का नाम व जन्मतिथि"],
+                    "steps": "1. आधार व बैंक विवरण भेजें। 2. कार्ड बनाकर WhatsApp पर PDF दी जाएगी।"
+                },
+                {
+                    "id": "surya-ghar",
+                    "title": "PM सूर्य घर सोलर योजना",
+                    "badge": "सोलर योजना",
+                    "price": 80,
+                    "priceLabel": "₹80",
+                    "mode": "service",
+                    "desc": "छत पर सोलर पैनल लगवाने व लाभ हेतु पोर्टल पर पंजीकरण।",
+                    "items": ["नवीनतम बिजली बिल", "आधार कार्ड", "बैंक पासबुक", "मोबाइल नंबर"],
+                    "steps": "1. बिजली बिल व आधार भेजें। 2. पोर्टल पर आवेदन दर्ज कराएं।"
+                },
+                {
+                    "id": "kanya-sumangala",
+                    "title": "मुख्यमंत्री कन्या सुमंगला योजना",
+                    "badge": "बालिका योजना",
+                    "price": 90,
+                    "priceLabel": "₹90",
+                    "mode": "service",
+                    "desc": "कन्या सुमंगला योजना के तहत चरणबद्ध लाभ हेतु आवेदन।",
+                    "items": ["माता-पिता का आधार कार्ड व बैंक पासबुक", "बेटी का जन्म प्रमाण पत्र / मार्कशीट", "आय व निवास प्रमाण पत्र", "संयुक्त परिवार फोटो"],
+                    "steps": "1. प्रमाण पत्रों की साफ फोटो भेजें। 2. आवेदन दर्ज कर रसीद प्राप्त करें।"
+                }
+            ],
+            "services": [
+                {
+                    "id": "pan-card",
+                    "title": "नया पैन कार्ड व सुधार",
+                    "badge": "पैन कार्ड सेवा",
+                    "price": 170,
+                    "priceLabel": "₹170",
+                    "mode": "service",
+                    "desc": "नया पैन कार्ड तथा नाम, जन्मतिथि या फोटो सुधार।",
+                    "items": [
+                        "आधार कार्ड (अनिवार्य)",
+                        "कोई एक सहायक दस्तावेज़ (वोटर ID / 10वीं मार्कशीट / ड्राइविंग लाइसेंस / पासपोर्ट)",
+                        "2 पासपोर्ट फोटो व हस्ताक्षर",
+                        "मोबाइल नंबर व ईमेल ID"
+                    ],
+                    "steps": "1. आधार कार्ड, सहायक दस्तावेज़ व 2 फोटो WhatsApp पर भेजें। 2. ई-पैन PDF व कार्ड प्राप्त करें।"
+                },
+                {
+                    "id": "certificates",
+                    "title": "आय, जाति व निवास प्रमाण पत्र",
+                    "badge": "ई-डिस्ट्रिक्ट सेवा",
+                    "price": 90,
+                    "priceLabel": "₹90 प्रति प्रमाण पत्र",
+                    "mode": "service",
+                    "desc": "आय, जाति और मूल निवास प्रमाण पत्र का ऑनलाइन आवेदन।",
+                    "items": ["आधार कार्ड", "पासपोर्ट साइज फोटो", "स्व-प्रमाणित घोषणा पत्र", "राशन कार्ड / परिवार रजिस्टर नकल"],
+                    "steps": "1. आधार, फोटो व विवरण WhatsApp पर भेजें। 2. आवेदन दर्ज कर पावती रसीद प्राप्त करें।"
+                },
+                {
+                    "id": "passport",
+                    "title": "नया पासपोर्ट आवेदन",
+                    "badge": "पासपोर्ट सेवा",
+                    "price": 1650,
+                    "priceLabel": "₹1,650",
+                    "mode": "service",
+                    "desc": "नए पासपोर्ट व रिन्यूअल का ऑनलाइन आवेदन एवं अपॉइंटमेंट।",
+                    "items": ["आधार कार्ड", "पैन कार्ड", "10वीं मार्कशीट", "मोबाइल नंबर व ईमेल ID"],
+                    "steps": "1. दस्तावेज़ WhatsApp पर भेजें। 2. आवेदन पूरा कर अपॉइंटमेंट स्लिप पाएं।"
+                },
+                {
+                    "id": "driving-license",
+                    "title": "ड्राइविंग लाइसेंस (LL / DL)",
+                    "badge": "परिवहन सेवा",
+                    "price": 450,
+                    "priceLabel": "₹450 से शुरू",
+                    "mode": "service",
+                    "desc": "लर्निंग लाइसेंस व परमानेंट ड्राइविंग लाइसेंस का ऑनलाइन आवेदन।",
+                    "items": ["आधार कार्ड (मोबाइल लिंक)", "जन्मतिथि प्रमाण (10वीं मार्कशीट / पैन कार्ड)", "पासपोर्ट फोटो व हस्ताक्षर"],
+                    "steps": "1. कागज़ात भेजें। 2. आवेदन जमा कर स्लॉट रसीद प्राप्त करें।"
+                },
+                {
+                    "id": "voter-id",
+                    "title": "वोटर ID कार्ड सेवा",
+                    "badge": "निर्वाचन सेवा",
+                    "price": 60,
+                    "priceLabel": "₹60",
+                    "mode": "service",
+                    "desc": "नया मतदाता पहचान पत्र, पता संशोधन व कार्ड डाउनलोड।",
+                    "items": ["आधार कार्ड", "पासपोर्ट फोटो", "परिवार के सदस्य का वोटर ID नंबर", "मोबाइल नंबर"],
+                    "steps": "1. कागज़ात WhatsApp पर भेजें। 2. ऑनलाइन फॉर्म भरकर रेफरेंस नंबर पाएं।"
+                },
+                {
+                    "id": "khatauni",
+                    "title": "खतौनी नकल (भूलेख)",
+                    "badge": "राजस्व सेवा",
+                    "price": 30,
+                    "priceLabel": "₹30",
+                    "mode": "service",
+                    "desc": "गाटा संख्या या नाम से जमीन की खतौनी नकल।",
+                    "items": ["गाटा संख्या या खातेदार का नाम", "ग्राम, परगना व तहसील का नाम"],
+                    "steps": "1. गाटा विवरण WhatsApp पर भेजें। 2. खतौनी PDF तुरंत WhatsApp पर पाएं।"
+                },
+                {
+                    "id": "electricity",
+                    "title": "बिजली बिल व नया कनेक्शन",
+                    "badge": "बिजली सेवा",
+                    "price": 40,
+                    "priceLabel": "₹40 से शुरू",
+                    "mode": "service",
+                    "desc": "बिजली बिल भुगतान, रसीद व नए कनेक्शन का आवेदन।",
+                    "items": ["बिजली खाता नंबर", "नए कनेक्शन हेतु: आधार कार्ड, खतौनी/रजिस्ट्री व फोटो"],
+                    "steps": "1. खाता नंबर या कागज़ भेजें। 2. भुगतान/आवेदन की रसीद WhatsApp पर पाएं।"
+                },
+                {
+                    "id": "aeps-cash",
+                    "title": "आधार से पैसे निकालना व बैंकिंग",
+                    "badge": "दुकान पर आना अनिवार्य",
+                    "price": 0,
+                    "priceLabel": "दुकान पर सेवा",
+                    "mode": "inshop",
+                    "desc": "आधार बायोमेट्रिक सत्यापन से नकद निकासी, मनी ट्रांसफर व बैलेंस जांच।",
+                    "items": ["ग्राहक का स्वयं सुहास, कोरांव दुकान पर आना अनिवार्य है", "आधार कार्ड व बैंक का नाम साथ लाएं"],
+                    "steps": "सुहास, कोरांव स्थित हिमांशु कंप्यूटर केंद्र पर आकर नकद व बैंकिंग सेवा प्राप्त करें।"
+                }
+            ],
+            "store": [
+                {
+                    "id": "recharge",
+                    "title": "मोबाइल रिचार्ज (Airtel / Jio / Vi)",
+                    "badge": "तुरंत रिचार्ज",
+                    "price": 10,
+                    "priceLabel": "Airtel ₹0 • Jio/Vi ₹10 Extra",
+                    "mode": "recharge",
+                    "desc": "Airtel (बिना अतिरिक्त शुल्क) तथा Jio/Vi (₹10 Extra Charge) का तुरंत मोबाइल रिचार्ज।",
+                    "items": ["10-अंक का मोबाइल नंबर", "SIM कंपनी (Airtel / Jio / Vi)", "प्लान अमाउंट भरकर QR से पेमेंट करें"],
+                    "steps": "1. मोबाइल नंबर, SIM और प्लान राशि भरें। 2. पेमेंट QR दिखाएं दबाकर भुगतान करें व UTR WhatsApp पर भेजें।"
+                },
+                {
+                    "id": "pvc-card-courier",
+                    "title": "प्लास्टिक PVC कार्ड प्रिंटिंग व कूरियर",
+                    "badge": "पैन-इंडिया कूरियर",
+                    "price": 130,
+                    "priceLabel": "₹80 दुकान / ₹130 कूरियर",
+                    "mode": "product",
+                    "desc": "आधार, पैन, वोटर ID, आयुष्मान, ई-श्रम व ड्राइविंग लाइसेंस का वाटरप्रूफ PVC कार्ड — दुकान पर ₹80 और कूरियर से घर तक ₹130।",
+                    "items": ["उच्च गुणवत्ता वाटरप्रूफ PVC प्रिंट", "पूरे UP व अन्य राज्यों में कूरियर सुविधा", "WhatsApp पर कार्ड PDF व पिनकोड सहित पूरा पता भेजें"],
+                    "steps": "1. ऑर्डर बुक करें व UTR नंबर दर्ज करें। 2. कार्ड PDF व डिलीवरी पता WhatsApp पर भेजें।"
+                },
+                {
+                    "id": "charger",
+                    "title": "मोबाइल चार्जर (Type-C / V8)",
+                    "badge": "स्टोर प्रोडक्ट",
+                    "price": 150,
+                    "priceLabel": "₹150 से शुरू",
+                    "mode": "product",
+                    "desc": "स्मार्टफोन के लिए टिकाऊ फास्ट चार्जर अडैप्टर व केबल।",
+                    "items": ["Type-C और V8 विकल्प", "दुकान पर या प्रीपेड बुकिंग उपलब्ध"],
+                    "steps": "1. अभी ऑर्डर करें या दुकान पर आएं। 2. WhatsApp पर अपने फोन का मॉडल बताएं।"
+                },
+                {
+                    "id": "neckband",
+                    "title": "नेकबैंड व ईयरपॉड (Wireless)",
+                    "badge": "स्टोर प्रोडक्ट",
+                    "price": 299,
+                    "priceLabel": "₹299 से शुरू",
+                    "mode": "product",
+                    "desc": "लंबे बैटरी बैकअप वाले वायरलेस नेकबैंड और ईयरपॉड्स।",
+                    "items": ["क्लियर कॉलिंग व मजबूत बैटरी", "चार्जिंग केबल सहित"],
+                    "steps": "1. प्रीपेड ऑर्डर करें या सुहास स्थित दुकान पर आकर देखें।"
+                },
+                {
+                    "id": "earphone-cable",
+                    "title": "वायर्ड ईयरफोन व डेटा केबल",
+                    "badge": "स्टोर प्रोडक्ट",
+                    "price": 60,
+                    "priceLabel": "₹60 से शुरू",
+                    "mode": "product",
+                    "desc": "माइक वाले ईयरफोन और मजबूत Type-C / V8 डेटा केबल।",
+                    "items": ["साफ आवाज़ व टिकाऊ वायर", "सभी एंड्रॉइड फोन के लिए उपलब्ध"],
+                    "steps": "1. ऑर्डर बुक करें या सीधे दुकान से प्राप्त करें।"
+                },
+                {
+                    "id": "photo-frame",
+                    "title": "फोटो फ्रेम व पासपोर्ट फोटो प्रिंट",
+                    "badge": "प्रिंटिंग स्टोर",
+                    "price": 40,
+                    "priceLabel": "₹40 से शुरू",
+                    "mode": "product",
+                    "desc": "तुरंत पासपोर्ट साइज फोटो, फुल फोटो प्रिंट व गिफ्ट फोटो फ्रेम।",
+                    "items": ["पासपोर्ट फोटो सेट ₹40", "आकर्षक फोटो फ्रेम ₹199 से शुरू"],
+                    "steps": "1. ऑर्डर बुक करें और WhatsApp पर फोटो भेजें।"
+                },
+                {
+                    "id": "shadi-card",
+                    "title": "शादी कार्ड छपाई (निमंत्रण पत्र)",
+                    "badge": "प्रिंटिंग स्टोर",
+                    "price": 350,
+                    "priceLabel": "₹350 / 100 कार्ड से शुरू",
+                    "mode": "product",
+                    "desc": "शादी व शुभ अवसरों के निमंत्रण कार्ड की आकर्षक छपाई।",
+                    "items": ["विभिन्न कार्ड डिज़ाइन उपलब्ध", "साफ व सुंदर छपाई"],
+                    "steps": "1. बुकिंग करें व WhatsApp पर कार्ड का मैटर भेजें।"
+                }
+            ]
+        }
+    }
+    </script>
+
+    <script>
+        // =====================================================================
+        // 1. LOAD & PERSIST CONFIGURATION (WITH AUTO-SYNC FOR HOME FEATURED)
+        // =====================================================================
+        const STORAGE_KEY = 'himanshu_csc_live_portal_v6';
+
+        function getEmbeddedConfig() {
+            try {
+                return JSON.parse(document.getElementById('embedded-site-config').textContent);
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function loadSiteData() {
+            const base = getEmbeddedConfig();
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    return {
+                        ...base,
+                        ...parsed,
+                        homeFeatured: {
+                            ...(base.homeFeatured || {}),
+                            ...(parsed.homeFeatured || {})
+                        },
+                        catalog: {
+                            ...(base.catalog || {}),
+                            ...(parsed.catalog || {})
+                        }
+                    };
+                }
+            } catch (e) {}
+            return base;
+        }
+
+        let SITE_DATA = loadSiteData();
+
+        function saveSiteData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(SITE_DATA));
+            } catch (e) {}
+            renderAllUI();
+        }
+
+        function renderAllUI() {
+            document.getElementById('uiShopName').textContent = SITE_DATA.shopName;
+            document.getElementById('uiShopTagline').textContent = SITE_DATA.shopTagline;
+            document.getElementById('uiHeaderPhone').textContent = SITE_DATA.whatsapp;
+            document.getElementById('uiSlogan1').textContent = SITE_DATA.slogan1;
+            document.getElementById('uiSlogan2').textContent = SITE_DATA.slogan2;
+
+            document.getElementById('contactShopName').textContent = `${SITE_DATA.shopName} — CSC डिजिटल सेवा केंद्र एवं स्मार्ट स्टोर`;
+            document.getElementById('contactAddressText').textContent = SITE_DATA.shopAddress;
+            document.getElementById('contactPhoneText').textContent = SITE_DATA.whatsapp;
+
+            const waBase = `https://wa.me/91${SITE_DATA.whatsapp}`;
+            document.getElementById('headerWaBtn').href = `${waBase}?text=${encodeURIComponent('नमस्ते ' + SITE_DATA.shopName + ', मुझे सेवा की जानकारी चाहिए।')}`;
+            document.getElementById('contactDirectWaBtn').href = `${waBase}?text=${encodeURIComponent('नमस्ते ' + SITE_DATA.shopName + ', मुझे सेवा की जानकारी चाहिए।')}`;
+
+            const extraRate = SITE_DATA.rechargeExtraCharge ?? 10;
+            document.getElementById('rechRuleBadge').textContent = `Airtel ₹0 • Jio/Vi ₹${extraRate} Extra`;
+
+            // Render Dynamic Home Page Featured Scheme Card
+            renderHomeFeaturedCard(waBase);
+
+            // Render Grids & Docs Directory
+            renderCatalogGrid('grid-schemes', SITE_DATA.catalog.schemes || []);
+            renderCatalogGrid('grid-services', SITE_DATA.catalog.services || []);
+            renderCatalogGrid('grid-store', SITE_DATA.catalog.store || []);
+            renderDocsDirectory();
+        }
+
+        function renderHomeFeaturedCard(waBase) {
+            const hf = SITE_DATA.homeFeatured || {};
+            document.getElementById('heroBadgeText').textContent = hf.badge || 'आवेदन शुरू • मुख्य योजना';
+            document.getElementById('heroTitleText').textContent = hf.title || 'CM-KAMAL महिला लाभ योजना';
+            document.getElementById('heroSloganText').textContent = hf.slogan || '';
+
+            const fee = parseInt(hf.price, 10) || 0;
+            document.getElementById('heroPriceBadge').textContent = fee > 0 ? `शुल्क: ₹${fee}` : 'निःशुल्क सहायता';
+            document.getElementById('heroBookBtn').innerHTML = fee > 0
+                ? `<i class="fa-solid fa-indian-rupee-sign mr-1"></i> अभी आवेदन करें (₹${fee})`
+                : `<i class="fa-solid fa-paper-plane mr-1"></i> अभी आवेदन करें`;
+
+            document.getElementById('heroWaBtn').href = `${waBase}?text=${encodeURIComponent('नमस्ते ' + SITE_DATA.shopName + ', मुझे *' + (hf.title || 'मुख्य योजना') + '* के लिए आवेदन करवाना है।')}`;
+
+            const docsList = Array.isArray(hf.docs) && hf.docs.length ? hf.docs : ['आधार कार्ड', 'मोबाइल नंबर'];
+            document.getElementById('heroDocsGrid').innerHTML = docsList.map(doc => `
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-check text-emerald-600 text-[10px] shrink-0"></i>
+                    <span>${doc.replace(/^[✅📌•\-]\s*/, '')}</span>
+                </div>
+            `).join('');
+        }
+
+        function speakHeroFeatured() {
+            const hf = SITE_DATA.homeFeatured || {};
+            const docs = (hf.docs || []).map(d => d.replace(/^[✅📌•\-]\s*/, '')).join(', ');
+            const text = `${hf.title}। ${hf.slogan}। कुल शुल्क ${hf.price} रुपये है। आवश्यक दस्तावेज़: ${docs}।`;
+            AiVoiceEngine.speak(text);
+        }
+
+        function bookHeroFeatured() {
+            const hf = SITE_DATA.homeFeatured || {};
+            openBookingModal(hf.title || 'मुख्य योजना आवेदन', parseInt(hf.price, 10) || 70);
+        }
+
+        function openHeroFeaturedDetail() {
+            const hf = SITE_DATA.homeFeatured || {};
+            if (hf.linkedItemId && findCatalogItem(hf.linkedItemId)) {
+                openDetailModal(hf.linkedItemId, false);
+                return;
+            }
+            // Fallback modal directly from homeFeatured state
+            document.getElementById('detailBadge').textContent = `${hf.badge || 'मुख्य योजना'} • ₹${hf.price || 70}`;
+            document.getElementById('detailTitle').textContent = hf.title || 'मुख्य योजना';
+            document.getElementById('detailListHeading').textContent = 'आवश्यक दस्तावेज़ सूची:';
+            document.getElementById('detailListItems').innerHTML = (hf.docs || []).map(line => `
+                <li class="bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl font-medium">✅ ${line.replace(/^[✅📌•\-]\s*/, '')}</li>
+            `).join('');
+            document.getElementById('detailSteps').textContent = `1. 'अभी आवेदन करें' दबाकर ₹${hf.price || 70} भुगतान करें और 12-अंक का UTR नंबर दर्ज करें। 2. WhatsApp ${SITE_DATA.whatsapp} पर दस्तावेज़ भेजें।`;
+            document.getElementById('detailActionLabel').textContent = `अभी आवेदन करें (₹${hf.price || 70})`;
+            document.getElementById('detailActionBtn').onclick = () => { closeDetailModal(); bookHeroFeatured(); };
+            document.getElementById('detailSpeakBtn').onclick = () => speakHeroFeatured();
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        // =====================================================================
+        // 2. RENDER CATALOG CARDS & DOCUMENTS DIRECTORY
+        // =====================================================================
+        function renderCatalogGrid(gridId, items) {
+            const container = document.getElementById(gridId);
+            if (!container) return;
+
+            container.innerHTML = items.map(item => {
+                let badgeStyle = 'bg-indigo-50 text-indigo-700 border-indigo-200';
+                let leftBtnLabel = 'जरूरी कागज़ात देखें';
+                let rightBtnMarkup = '';
+
+                if (item.mode === 'service') {
+                    badgeStyle = 'bg-indigo-50 text-indigo-700 border-indigo-200';
+                    leftBtnLabel = 'जरूरी कागज़ात देखें';
+                    rightBtnMarkup = `
+                        <button type="button" onclick="openBookingModal('${item.title.replace(/'/g, "\\'")}', ${item.price})" class="flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-extrabold transition">
+                            <span>अभी आवेदन करें (₹${item.price})</span>
+                        </button>
+                    `;
+                } else if (item.mode === 'recharge') {
+                    badgeStyle = 'bg-emerald-50 text-emerald-800 border-emerald-200';
+                    leftBtnLabel = 'विवरण व नियम देखें';
+                    rightBtnMarkup = `
+                        <button type="button" onclick="jumpToMobileRecharge()" class="flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-extrabold transition">
+                            <span>रिचार्ज फॉर्म खोलें</span>
+                        </button>
+                    `;
+                } else if (item.mode === 'product') {
+                    badgeStyle = 'bg-sky-50 text-sky-800 border-sky-200';
+                    leftBtnLabel = 'विवरण व रेट देखें';
+                    rightBtnMarkup = `
+                        <button type="button" onclick="openBookingModal('${item.title.replace(/'/g, "\\'")}', ${item.price})" class="flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl bg-emeraldWa hover:bg-emerald-700 text-white text-xs font-extrabold transition">
+                            <span>बुक / ऑर्डर करें</span>
+                        </button>
+                    `;
+                } else {
+                    badgeStyle = 'bg-amber-50 text-amber-800 border-amber-200';
+                    leftBtnLabel = 'आवश्यक शर्तें (दुकान पर आना अनिवार्य)';
+                    rightBtnMarkup = `
+                        <a href="https://wa.me/91${SITE_DATA.whatsapp}?text=${encodeURIComponent('नमस्ते ' + SITE_DATA.shopName + ', मुझे *' + item.title + '* के लिए दुकान का पता व समय जानना है।')}" target="_blank" rel="noopener" class="flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>दुकान पर आएं</span>
+                        </a>
+                    `;
+                }
+
+                return `
+                    <div class="bg-white hover:border-indigo-300 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-sm transition">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${badgeStyle}">
+                                    ${item.badge}
+                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[11px] font-extrabold text-indigo-900 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-lg">
+                                        ${item.priceLabel}
+                                    </span>
+                                    <button type="button" onclick="speakItemDetails('${item.id}')" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-indigo-100 text-indigo-700 flex items-center justify-center transition" title="सुनें">
+                                        <i class="fa-solid fa-volume-high text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug">${item.title}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <button type="button" onclick="openDetailModal('${item.id}', true)" class="py-2 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] sm:text-xs font-bold transition leading-tight">
+                                ${leftBtnLabel}
+                            </button>
+                            ${rightBtnMarkup}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderDocsDirectory() {
+            const container = document.getElementById('docsDirectoryContainer');
+            if (!container) return;
+
+            const allServiceItems = [
+                ...(SITE_DATA.catalog.schemes || []),
+                ...(SITE_DATA.catalog.services || [])
+            ];
+
+            container.innerHTML = allServiceItems.map(item => `
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2.5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${item.title}</h3>
+                            <span class="text-[11px] font-extrabold text-indigo-800 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg shrink-0">
+                                ${item.priceLabel}
+                            </span>
+                        </div>
+                        <ul class="space-y-1 text-xs text-slate-700 mt-2">
+                            ${(item.items || []).map(doc => `
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 text-[11px] mt-0.5 shrink-0"></i>
+                                    <span>${doc.replace(/^[✅📌•\-]\s*/, '')}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <div class="pt-1 flex items-center gap-2">
+                        <button type="button" onclick="speakItemDetails('${item.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+                            <i class="fa-solid fa-volume-high text-indigo-600 mr-1"></i> सुनें
+                        </button>
+                        ${item.mode === 'inshop'
+                            ? `<span class="text-[11px] font-extrabold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-xl">दुकान पर आना अनिवार्य</span>`
+                            : `<button type="button" onclick="openBookingModal('${item.title.replace(/'/g, "\\'")}', ${item.price})" class="flex-1 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-extrabold py-1.5 px-3 rounded-xl">अभी आवेदन करें (₹${item.price})</button>`
+                        }
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function findCatalogItem(id) {
+            for (const cat of Object.keys(SITE_DATA.catalog)) {
+                const found = (SITE_DATA.catalog[cat] || []).find(i => i.id === id);
+                if (found) return { item: found, category: cat };
+            }
+            return null;
+        }
+
+        function speakItemDetails(id) {
+            const match = findCatalogItem(id);
+            if (!match) return;
+            const { item } = match;
+            const summary = `${item.title}। शुल्क ${item.priceLabel}। ${item.desc} आवश्यक विवरण: ${item.items.join(', ')}।`;
+            AiVoiceEngine.speak(summary);
+        }
+
+        // =====================================================================
+        // 3. DETAIL MODAL
+        // =====================================================================
+        function openDetailModal(id, autoSwitchTab = true) {
+            const match = findCatalogItem(id);
+            if (!match) return;
+            const { item, category } = match;
+
+            if (autoSwitchTab && category && document.getElementById(`screen-${category}`)) {
+                switchPage(category);
+            }
+
+            document.getElementById('detailBadge').textContent = `${item.badge} • ${item.priceLabel}`;
+            document.getElementById('detailTitle').textContent = item.title;
+
+            const heading = document.getElementById('detailListHeading');
+            const actionBtn = document.getElementById('detailActionBtn');
+            const actionLabel = document.getElementById('detailActionLabel');
+
+            if (item.mode === 'service') {
+                heading.textContent = 'जरूरी कागज़ात सूची:';
+                actionLabel.textContent = `अभी आवेदन करें (₹${item.price})`;
+                actionBtn.onclick = () => { closeDetailModal(); openBookingModal(item.title, item.price); };
+            } else if (item.mode === 'recharge') {
+                heading.textContent = 'रिचार्ज नियम व विवरण:';
+                actionLabel.textContent = 'रिचार्ज फॉर्म खोलें';
+                actionBtn.onclick = () => { closeDetailModal(); jumpToMobileRecharge(); };
+            } else if (item.mode === 'product') {
+                heading.textContent = 'विवरण व रेट जानकारी:';
+                actionLabel.textContent = `बुक / ऑर्डर करें (₹${item.price})`;
+                actionBtn.onclick = () => { closeDetailModal(); openBookingModal(item.title, item.price); };
+            } else {
+                heading.textContent = 'आवश्यक शर्तें (दुकान पर आना अनिवार्य):';
+                actionLabel.textContent = 'WhatsApp पर दुकान की लोकेशन पूछें';
+                actionBtn.onclick = () => {
+                    window.open(`https://wa.me/91${SITE_DATA.whatsapp}?text=${encodeURIComponent('नमस्ते ' + SITE_DATA.shopName + ', मुझे *' + item.title + '* के लिए दुकान का पता व समय जानना है।')}`, '_blank', 'noopener');
+                };
+            }
+
+            document.getElementById('detailListItems').innerHTML = item.items.map(line => `
+                <li class="bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl font-medium">
+                    ✅ ${line.replace(/^[✅📌•\-]\s*/, '')}
+                </li>
+            `).join('');
+
+            document.getElementById('detailSteps').textContent = item.steps;
+            document.getElementById('detailSpeakBtn').onclick = () => speakItemDetails(item.id);
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+        }
+
+        // =====================================================================
+        // 4. PREPAID UPI / QR + UTR BOOKING MODAL
+        // =====================================================================
+        let activeOrder = {
+            type: 'standard',
+            title: '',
+            amount: 70,
+            mobile: '',
+            sim: '',
+            plan: 0,
+            extra: 0
+        };
+
+        function buildUpiDeepLink(amount, note) {
+            const pa = encodeURIComponent(SITE_DATA.upiId);
+            const pn = encodeURIComponent(SITE_DATA.shopName);
+            const tn = encodeURIComponent(note || 'Booking');
+            const am = amount > 0 ? `&am=${amount}` : '';
+            return `upi://pay?pa=${pa}&pn=${pn}${am}&cu=INR&tn=${tn}`;
+        }
+
+        function getActiveQrSrc(amount, note) {
+            if (SITE_DATA.customQrBase64) return SITE_DATA.customQrBase64;
+            return `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(buildUpiDeepLink(amount, note))}`;
+        }
+
+        function openBookingModal(title, amount) {
+            if (title && title.includes('रिचार्ज')) {
+                jumpToMobileRecharge();
+                return;
+            }
+            activeOrder = {
+                type: 'standard',
+                title,
+                amount,
+                mobile: '',
+                sim: '',
+                plan: 0,
+                extra: 0
+            };
+
+            document.getElementById('bookModalTag').textContent = 'सत्यापित बुकिंग (UPI / QR)';
+            document.getElementById('bookItemName').textContent = title;
+            document.getElementById('bookBreakupSubtext').classList.add('hidden');
+            document.getElementById('bookAmountDisplay').textContent = `₹${amount}`;
+            document.getElementById('shopUpiText').textContent = SITE_DATA.upiId;
+            document.getElementById('directUpiAppLink').href = buildUpiDeepLink(amount, title);
+            document.getElementById('bookingQrImage').src = getActiveQrSrc(amount, title);
+            document.getElementById('bookingQrCaption').textContent = `Scan & Pay ₹${amount}`;
+
+            document.getElementById('bookNameFieldWrap').classList.remove('hidden');
+            document.getElementById('bookAddrFieldWrap').classList.remove('hidden');
+            document.getElementById('bookingFormErr').classList.add('hidden');
+            document.getElementById('bookingModal').classList.remove('hidden');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.add('hidden');
+        }
+
+        function copyShopUpi() {
+            const temp = document.createElement('textarea');
+            temp.value = SITE_DATA.upiId;
+            document.body.appendChild(temp);
+            temp.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(temp);
+
+            const txt = document.getElementById('copyUpiBtnText');
+            txt.textContent = 'कॉपी हो गया!';
+            setTimeout(() => { txt.textContent = 'UPI कॉपी'; }, 2000);
+        }
+
+        function updatePvcCourierBtn() {
+            const price = parseInt(document.getElementById('pvcZoneChoice').value, 10) || 130;
+            document.getElementById('pvcQuickBtnLabel').textContent = `अभी ऑर्डर करें (₹${price})`;
+        }
+
+        function openPvcQuickBooking() {
+            const card = document.getElementById('pvcCardChoice').value;
+            const zoneSel = document.getElementById('pvcZoneChoice');
+            const price = parseInt(zoneSel.value, 10) || 130;
+            const zoneLabel = zoneSel.options[zoneSel.selectedIndex].text.split('—')[0].trim();
+            openBookingModal(`${card} (${zoneLabel})`, price);
+        }
+
+        function submitVerifiedBooking(e) {
+            e.preventDefault();
+            const utr = document.getElementById('bookUtrNumber').value.trim();
+            const errEl = document.getElementById('bookingFormErr');
+
+            if (activeOrder.type === 'recharge') {
+                if (utr.length < 6) {
+                    errEl.textContent = 'कृपया भुगतान के बाद 12-अंक का UTR / ट्रांजैक्शन नंबर दर्ज करें।';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                errEl.classList.add('hidden');
+                const extraLine = activeOrder.extra > 0 ? `• *Extra Charge (${activeOrder.sim}):* ₹${activeOrder.extra}\n` : '';
+                const rechWaMsg =
+`📱 *PAID मोबाइल रिचार्ज ऑर्डर — ${SITE_DATA.shopName}*
+• *मोबाइल नंबर:* ${activeOrder.mobile}
+• *SIM कंपनी:* ${activeOrder.sim}
+• *प्लान अमाउंट:* ₹${activeOrder.plan}
+${extraLine}• *कुल भुगतान राशि:* ₹${activeOrder.amount} (PAID)
+• *UPI UTR / Ref No:* ${utr}
+
+कृपया इस नंबर पर तुरंत रिचार्ज कर दें।`;
+
+                window.open(`https://wa.me/91${SITE_DATA.whatsapp}?text=${encodeURIComponent(rechWaMsg)}`, '_blank', 'noopener');
+                closeBookingModal();
+                return;
+            }
+
+            const name = document.getElementById('bookCustName').value.trim();
+            const addr = document.getElementById('bookCustAddress').value.trim();
+
+            if (!name || !addr || utr.length < 6) {
+                errEl.textContent = 'कृपया नाम, मोबाइल/पता और सही 12-अंक का UTR / ट्रांजैक्शन नंबर दर्ज करें।';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            const waMsg =
+`✅ *PAID / सत्यापित बुकिंग — ${SITE_DATA.shopName}*
+• *सेवा/प्रोडक्ट:* ${activeOrder.title}
+• *कुल भुगतान:* ₹${activeOrder.amount} (PAID)
+• *UTR / Transaction Ref:* ${utr}
+• *ग्राहक का नाम:* ${name}
+• *मोबाइल व पता:* ${addr}
+
+मैं संबंधित दस्तावेज़ / फोटो नीचे भेज रहा हूँ।`;
+
+            window.open(`https://wa.me/91${SITE_DATA.whatsapp}?text=${encodeURIComponent(waMsg)}`, '_blank', 'noopener');
+            closeBookingModal();
+        }
+
+        // =====================================================================
+        // 5. INSTANT MOBILE RECHARGE LOGIC (AIRTEL = PLAN, JIO/VI = PLAN + ₹10)
+        // =====================================================================
+        let selectedRechargeSim = 'Airtel';
+
+        function jumpToMobileRecharge() {
+            switchPage('home');
+            setTimeout(() => {
+                const card = document.getElementById('homeMobileRechargeCard');
+                if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                const mobInp = document.getElementById('rechMobileInput');
+                if (mobInp) mobInp.focus();
+            }, 120);
+        }
+
+        function selectRechargeSim(simName) {
+            selectedRechargeSim = simName;
+            document.querySelectorAll('.sim-pill-btn').forEach(btn => {
+                if (btn.getAttribute('data-sim') === simName) {
+                    btn.className = 'sim-pill-btn py-2.5 px-2 rounded-xl border-2 border-indigo-700 bg-indigo-700 text-white text-xs font-extrabold transition';
+                } else {
+                    btn.className = 'sim-pill-btn py-2.5 px-2 rounded-xl border border-slate-300 bg-slate-50 text-slate-800 text-xs font-extrabold transition';
+                }
+            });
+            onRechargeInputChange();
+        }
+
+        function getRechargeCalculation() {
+            const plan = parseInt(document.getElementById('rechPlanInput').value, 10) || 0;
+            const extraRate = SITE_DATA.rechargeExtraCharge ?? 10;
+            const extra = (selectedRechargeSim === 'Jio' || selectedRechargeSim === 'Vi') ? extraRate : 0;
+            const total = plan > 0 ? plan + extra : 0;
+            return { plan, extra, total };
+        }
+
+        function onRechargeInputChange() {
+            document.getElementById('rechFormError').classList.add('hidden');
+            const { plan, extra, total } = getRechargeCalculation();
+            const summaryEl = document.getElementById('rechSummaryText');
+
+            if (plan <= 0) {
+                summaryEl.innerHTML = `SIM: <span class="text-indigo-800 font-extrabold">${selectedRechargeSim}</span> • ${extra > 0 ? `Extra Charge: ₹${extra} लागू` : 'कोई Extra Charge नहीं'}`;
+                return;
+            }
+
+            if (extra > 0) {
+                summaryEl.innerHTML = `SIM: <span class="text-indigo-800 font-extrabold">${selectedRechargeSim}</span> • प्लान: ₹${plan} + <span class="text-amber-700 font-extrabold">Extra Charge: ₹${extra}</span> = <span class="text-emerald-700 font-extrabold text-sm sm:text-base">कुल ₹${total}</span>`;
+            } else {
+                summaryEl.innerHTML = `SIM: <span class="text-indigo-800 font-extrabold">${selectedRechargeSim}</span> • प्लान: ₹${plan} (Extra Charge: ₹0) = <span class="text-emerald-700 font-extrabold text-sm sm:text-base">कुल ₹${total}</span>`;
+            }
+        }
+
+        function openRechargePaymentModal() {
+            const mobile = document.getElementById('rechMobileInput').value.replace(/\D/g, '');
+            const { plan, extra, total } = getRechargeCalculation();
+            const errBox = document.getElementById('rechFormError');
+
+            if (mobile.length !== 10) {
+                errBox.textContent = 'कृपया 10-अंकों का सही मोबाइल नंबर दर्ज करें।';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            if (plan < 10) {
+                errBox.textContent = 'कृपया सही प्लान अमाउंट (कम से कम ₹10) दर्ज करें।';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            errBox.classList.add('hidden');
+
+            activeOrder = {
+                type: 'recharge',
+                title: `${selectedRechargeSim} रिचार्ज (${mobile})`,
+                amount: total,
+                mobile,
+                sim: selectedRechargeSim,
+                plan,
+                extra
+            };
+
+            const note = `${selectedRechargeSim} Recharge ${mobile}`;
+            const breakupEl = document.getElementById('bookBreakupSubtext');
+            breakupEl.textContent = extra > 0
+                ? `प्लान: ₹${plan} + Extra Charge: ₹${extra} = कुल ₹${total}`
+                : `प्लान: ₹${plan} • Extra Charge: ₹0`;
+            breakupEl.classList.remove('hidden');
+
+            document.getElementById('bookModalTag').textContent = 'मोबाइल रिचार्ज पेमेंट (UPI / QR)';
+            document.getElementById('bookItemName').textContent = activeOrder.title;
+            document.getElementById('bookAmountDisplay').textContent = `₹${total}`;
+            document.getElementById('shopUpiText').textContent = SITE_DATA.upiId;
+            document.getElementById('directUpiAppLink').href = buildUpiDeepLink(total, note);
+            document.getElementById('bookingQrImage').src = getActiveQrSrc(total, note);
+            document.getElementById('bookingQrCaption').textContent = `Scan & Pay ₹${total}`;
+
+            document.getElementById('bookNameFieldWrap').classList.add('hidden');
+            document.getElementById('bookAddrFieldWrap').classList.add('hidden');
+            document.getElementById('bookingFormErr').classList.add('hidden');
+            document.getElementById('bookingModal').classList.remove('hidden');
+        }
+
+        // =====================================================================
+        // 6. SECRET OWNER CONTROL PANEL (WITH HOME FEATURED SYNC & HTML EXPORT)
+        // =====================================================================
+        function openSecretLogin() {
+            document.getElementById('secUid').value = '';
+            document.getElementById('secPwd').value = '';
+            document.getElementById('secLoginErr').classList.add('hidden');
+            document.getElementById('secretLoginModal').classList.remove('hidden');
+        }
+
+        function closeSecretLogin() {
+            document.getElementById('secretLoginModal').classList.add('hidden');
+        }
+
+        function handleSecretLoginSubmit(e) {
+            e.preventDefault();
+            const uid = document.getElementById('secUid').value.trim().toLowerCase();
+            const pwd = document.getElementById('secPwd').value.trim();
+
+            if ((uid === 'himanshu' || uid === 'admin') && pwd === 'Hk2026') {
+                closeSecretLogin();
+                openOwnerControl();
+            } else {
+                document.getElementById('secLoginErr').classList.remove('hidden');
+            }
+        }
+
+        function populateHeroSourceDropdown() {
+            const sel = document.getElementById('ctrlHeroSourceSelect');
+            const currentId = SITE_DATA.homeFeatured?.linkedItemId || '';
+            let optionsHtml = `<option value="">-- कस्टम / मैन्युअल मुख्य योजना रखें --</option>`;
+
+            const catLabels = { schemes: 'योजनाएं', services: 'सेवाएं', store: 'स्टोर' };
+            for (const [catKey, catName] of Object.entries(catLabels)) {
+                const list = SITE_DATA.catalog[catKey] || [];
+                list.forEach(item => {
+                    const selectedAttr = item.id === currentId ? 'selected' : '';
+                    optionsHtml += `<option value="${item.id}" ${selectedAttr}>[${catName}] ${item.title} (₹${item.price})</option>`;
+                });
+            }
+            sel.innerHTML = optionsHtml;
+        }
+
+        function loadHeroFieldsFromCatalog() {
+            const selectedId = document.getElementById('ctrlHeroSourceSelect').value;
+            if (!selectedId) {
+                SITE_DATA.homeFeatured.linkedItemId = '';
+                return;
+            }
+            const match = findCatalogItem(selectedId);
+            if (!match) return;
+            const { item } = match;
+            document.getElementById('ctrlHeroBadge').value = item.badge || 'मुख्य योजना';
+            document.getElementById('ctrlHeroTitle').value = item.title;
+            document.getElementById('ctrlHeroSlogan').value = item.desc;
+            document.getElementById('ctrlHeroPrice').value = item.price;
+            document.getElementById('ctrlHeroDocs').value = (item.items || []).map(d => d.replace(/^[✅📌•\-]\s*/, '')).join('\n');
+        }
+
+        function saveAdminHeroFeatured() {
+            const linkedId = document.getElementById('ctrlHeroSourceSelect').value;
+            const badge = document.getElementById('ctrlHeroBadge').value.trim() || 'आवेदन शुरू • मुख्य योजना';
+            const title = document.getElementById('ctrlHeroTitle').value.trim() || 'CM-KAMAL महिला लाभ योजना';
+            const slogan = document.getElementById('ctrlHeroSlogan').value.trim();
+            const price = parseInt(document.getElementById('ctrlHeroPrice').value, 10) || 0;
+            const docs = document.getElementById('ctrlHeroDocs').value
+                .split('\n')
+                .map(line => line.replace(/^[✅📌•\-]\s*/, '').trim())
+                .filter(Boolean);
+
+            SITE_DATA.homeFeatured = {
+                linkedItemId: linkedId,
+                badge,
+                title,
+                slogan,
+                price,
+                docs: docs.length ? docs : ['आधार कार्ड', 'मोबाइल नंबर']
+            };
+
+            // Also sync back to the linked catalog item if selected
+            if (linkedId) {
+                const match = findCatalogItem(linkedId);
+                if (match && match.item) {
+                    match.item.badge = badge;
+                    match.item.title = title;
+                    match.item.desc = slogan || match.item.desc;
+                    match.item.price = price;
+                    match.item.priceLabel = price > 0 ? `₹${price}` : 'दुकान पर सेवा';
+                    if (docs.length) match.item.items = docs;
+                }
+            }
+
+            saveSiteData();
+            renderAdminServiceEditor();
+            closeOwnerControl();
+            AiVoiceEngine.speak(`होम पेज की मुख्य योजना ${title} अपडेट हो गई है।`);
+        }
+
+        function openOwnerControl() {
+            // Populate Tab 1 (Home Featured)
+            populateHeroSourceDropdown();
+            const hf = SITE_DATA.homeFeatured || {};
+            document.getElementById('ctrlHeroBadge').value = hf.badge || '';
+            document.getElementById('ctrlHeroTitle').value = hf.title || '';
+            document.getElementById('ctrlHeroSlogan').value = hf.slogan || '';
+            document.getElementById('ctrlHeroPrice').value = hf.price ?? 70;
+            document.getElementById('ctrlHeroDocs').value = (hf.docs || []).map(d => d.replace(/^[✅📌•\-]\s*/, '')).join('\n');
+
+            // Populate Tab 2 (QR & UPI)
+            document.getElementById('ctrlUpiId').value = SITE_DATA.upiId;
+            document.getElementById('ctrlWhatsapp').value = SITE_DATA.whatsapp;
+            document.getElementById('ctrlRechExtra').value = SITE_DATA.rechargeExtraCharge ?? 10;
+            document.getElementById('ctrlQrPreview').src = getActiveQrSrc(70, SITE_DATA.shopName);
+
+            // Populate Tab 4 (Texts & Voice)
+            document.getElementById('ctrlShopName').value = SITE_DATA.shopName;
+            document.getElementById('ctrlShopAddress').value = SITE_DATA.shopAddress;
+            document.getElementById('ctrlSlogan1').value = SITE_DATA.slogan1;
+            document.getElementById('ctrlSlogan2').value = SITE_DATA.slogan2;
+            document.getElementById('ctrlWelcomeScript').value = SITE_DATA.welcomeScript;
+            document.getElementById('ctrlAiApiKey').value = SITE_DATA.aiApiKey || '';
+
+            switchOwnerTab('hero');
+            renderAdminServiceEditor();
+            document.getElementById('ownerControlModal').classList.remove('hidden');
+        }
+
+        function closeOwnerControl() {
+            document.getElementById('ownerControlModal').classList.add('hidden');
+        }
+
+        function switchOwnerTab(tabKey) {
+            document.querySelectorAll('.otab-pane').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`otab-${tabKey}`).classList.remove('hidden');
+
+            document.querySelectorAll('.otab-btn').forEach(b => {
+                if (b.getAttribute('data-otab') === tabKey) {
+                    b.className = 'otab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-700 text-white';
+                } else {
+                    b.className = 'otab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700';
+                }
+            });
+        }
+
+        function handleAdminQrUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                SITE_DATA.customQrBase64 = e.target.result;
+                document.getElementById('ctrlQrPreview').src = SITE_DATA.customQrBase64;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearAdminQrUpload() {
+            SITE_DATA.customQrBase64 = '';
+            document.getElementById('ctrlQrPreview').src = getActiveQrSrc(70, SITE_DATA.shopName);
+        }
+
+        function saveAdminGeneral() {
+            SITE_DATA.upiId = document.getElementById('ctrlUpiId').value.trim() || '9935812701@ybl';
+            SITE_DATA.whatsapp = document.getElementById('ctrlWhatsapp').value.trim().replace(/\D/g, '') || '9935812701';
+            const extraVal = parseInt(document.getElementById('ctrlRechExtra').value, 10);
+            SITE_DATA.rechargeExtraCharge = isNaN(extraVal) ? 10 : Math.max(0, extraVal);
+            saveSiteData();
+            onRechargeInputChange();
+            closeOwnerControl();
+            AiVoiceEngine.speak('आपका क्यू आर कोड, यू पी आई आई डी, व्हाट्सएप नंबर और रिचार्ज शुल्क सेव हो गया है।');
+        }
+
+        function saveAdminTexts() {
+            SITE_DATA.shopName = document.getElementById('ctrlShopName').value.trim() || 'हिमांशु कंप्यूटर';
+            SITE_DATA.shopAddress = document.getElementById('ctrlShopAddress').value.trim() || SITE_DATA.shopAddress;
+            SITE_DATA.slogan1 = document.getElementById('ctrlSlogan1').value.trim() || SITE_DATA.slogan1;
+            SITE_DATA.slogan2 = document.getElementById('ctrlSlogan2').value.trim() || SITE_DATA.slogan2;
+            SITE_DATA.welcomeScript = document.getElementById('ctrlWelcomeScript').value.trim() || SITE_DATA.welcomeScript;
+            SITE_DATA.aiApiKey = document.getElementById('ctrlAiApiKey').value.trim();
+            saveSiteData();
+            closeOwnerControl();
+            AiVoiceEngine.speak('सभी टेक्स्ट और ए आई वॉइस सेटिंग सेव हो गई हैं।');
+        }
+
+        function renderAdminServiceEditor() {
+            const cat = document.getElementById('ctrlCategoryFilter').value;
+            const list = SITE_DATA.catalog[cat] || [];
+            const box = document.getElementById('adminServiceListContainer');
+
+            box.innerHTML = list.map((item, idx) => `
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold text-indigo-800">#${idx + 1}</span>
+                        <button type="button" onclick="deleteAdminItem('${cat}', ${idx})" class="text-[11px] font-bold text-rose-600 hover:underline">
+                            हटाएं
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input id="ed-title-${cat}-${idx}" type="text" value="${item.title.replace(/"/g, '&quot;')}" class="sm:col-span-2 bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-900">
+                        <input id="ed-price-${cat}-${idx}" type="number" value="${item.price}" class="bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-indigo-800">
+                    </div>
+                    <input id="ed-desc-${cat}-${idx}" type="text" value="${item.desc.replace(/"/g, '&quot;')}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs text-slate-700">
+                    <textarea id="ed-docs-${cat}-${idx}" rows="3" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-[11px] text-slate-700">${(item.items || []).map(d => d.replace(/^[✅📌•\-]\s*/, '')).join('\n')}</textarea>
+                    <button type="button" onclick="saveAdminItem('${cat}', ${idx})" class="bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl">
+                        बदलाव सेव करें
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function saveAdminItem(cat, idx) {
+            const item = SITE_DATA.catalog[cat][idx];
+            if (!item) return;
+            const newTitle = document.getElementById(`ed-title-${cat}-${idx}`).value.trim();
+            const newPrice = parseInt(document.getElementById(`ed-price-${cat}-${idx}`).value, 10) || 0;
+            const newDesc = document.getElementById(`ed-desc-${cat}-${idx}`).value.trim();
+            const newDocs = document.getElementById(`ed-docs-${cat}-${idx}`).value
+                .split('\n')
+                .map(s => s.replace(/^[✅📌•\-]\s*/, '').trim())
+                .filter(Boolean);
+
+            item.title = newTitle || item.title;
+            item.price = newPrice;
+            item.priceLabel = newPrice > 0 ? `₹${newPrice}` : 'दुकान पर सेवा';
+            item.desc = newDesc || item.desc;
+            if (newDocs.length) item.items = newDocs;
+
+            // AUTO-SYNC: If this item is linked to the Home Featured Scheme, update Home Featured too!
+            if (SITE_DATA.homeFeatured && SITE_DATA.homeFeatured.linkedItemId === item.id) {
+                SITE_DATA.homeFeatured.title = item.title;
+                SITE_DATA.homeFeatured.slogan = item.desc;
+                SITE_DATA.homeFeatured.price = item.price;
+                if (newDocs.length) SITE_DATA.homeFeatured.docs = newDocs;
+            }
+
+            saveSiteData();
+            populateHeroSourceDropdown();
+            renderAdminServiceEditor();
+        }
+
+        function deleteAdminItem(cat, idx) {
+            SITE_DATA.catalog[cat].splice(idx, 1);
+            saveSiteData();
+            populateHeroSourceDropdown();
+            renderAdminServiceEditor();
+        }
+
+        function handleAdminAddNew(e) {
+            e.preventDefault();
+            const cat = document.getElementById('newItemCat').value;
+            const price = parseInt(document.getElementById('newItemPrice').value, 10) || 0;
+            const title = document.getElementById('newItemTitle').value.trim();
+            const desc = document.getElementById('newItemDesc').value.trim();
+            const docs = document.getElementById('newItemDocs').value
+                .split('\n')
+                .map(s => s.replace(/^[✅📌•\-]\s*/, '').trim())
+                .filter(Boolean);
+
+            const mode = cat === 'store' ? 'product' : 'service';
+            const badge = cat === 'store' ? 'स्टोर प्रोडक्ट' : 'नई सेवा';
+
+            SITE_DATA.catalog[cat].unshift({
+                id: 'item-' + Date.now(),
+                title,
+                badge,
+                price,
+                priceLabel: price > 0 ? `₹${price}` : 'दुकान पर सेवा',
+                mode,
+                desc,
+                items: docs.length ? docs : ['आधार कार्ड व मोबाइल नंबर'],
+                steps: `1. अभी आवेदन करें और UTR नंबर दर्ज करें। 2. WhatsApp ${SITE_DATA.whatsapp} पर विवरण भेजें।`
+            });
+
+            saveSiteData();
+            populateHeroSourceDropdown();
+            e.target.reset();
+            switchOwnerTab('services');
+            document.getElementById('ctrlCategoryFilter').value = cat;
+            renderAdminServiceEditor();
+        }
+
+        function resetSiteToFactoryDefault() {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            SITE_DATA = getEmbeddedConfig();
+            renderAllUI();
+            populateHeroSourceDropdown();
+            renderAdminServiceEditor();
+        }
+
+        function exportStandaloneHtmlFile() {
+            closeOwnerControl();
+            const configScript = document.getElementById('embedded-site-config');
+            configScript.textContent = '\n' + JSON.stringify(SITE_DATA, null, 4) + '\n    ';
+            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // =====================================================================
+        // 7. TAB NAVIGATION & ASK MODAL HELPERS
+        // =====================================================================
+        function switchPage(page) {
+            document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`screen-${page}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-nav') === page) {
+                    btn.classList.remove('text-slate-500');
+                    btn.classList.add('text-indigo-700', 'bg-indigo-50');
+                } else {
+                    btn.classList.remove('text-indigo-700', 'bg-indigo-50');
+                    btn.classList.add('text-slate-500');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openAskAssistantModal() {
+            AiVoiceEngine.stop();
+            document.getElementById('askAssistantModal').classList.remove('hidden');
+        }
+
+        function closeAskAssistantModal() {
+            AiVoiceEngine.stopMic();
+            document.getElementById('askAssistantModal').classList.add('hidden');
+        }
+
+        function handleAskModalTextSubmit(e) {
+            e.preventDefault();
+            const inp = document.getElementById('askModalTextInput');
+            const q = inp.value.trim();
+            if (!q) return;
+            inp.value = '';
+            AiVoiceEngine.answerUserQuery(q);
+        }
+
+        // =====================================================================
+        // 8. CLEAN AI VOICE ENGINE (ZERO ECHO / ZERO GLITCHES)
+        // =====================================================================
+        const AiVoiceEngine = (() => {
+            let speaking = false;
+            let recInstance = null;
+            let watchdog = null;
+            let queryToken = 0;
+
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+            function cleanForSpeech(text) {
+                return String(text || '')
+                    .replace(/CM-KAMAL/gi, 'सी एम कमल')
+                    .replace(/CM कमल/gi, 'सी एम कमल')
+                    .replace(/PVC/gi, 'पी वी सी')
+                    .replace(/UPI/gi, 'यू पी आई')
+                    .replace(/UTR/gi, 'यू टी आर')
+                    .replace(/CSC/gi, 'सी एस सी')
+                    .replace(/₹/g, ' रुपये ')
+                    .replace(/[*#_`~✅📌]/g, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+            }
+
+            function pickIndianVoice() {
+                if (!('speechSynthesis' in window)) return null;
+                const voices = window.speechSynthesis.getVoices();
+                if (!voices || !voices.length) return null;
+                return (
+                    voices.find(v => v.lang === 'hi-IN' && /Google|Swara|Lekha|Madhur|Natural/i.test(v.name)) ||
+                    voices.find(v => v.lang === 'hi-IN') ||
+                    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('hi')) ||
+                    voices.find(v => v.lang === 'en-IN') ||
+                    null
+                );
+            }
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = () => { pickIndianVoice(); };
+            }
+
+            function updatePlayPauseUI(isPlaying, captionText) {
+                const orb = document.getElementById('aiVoiceOrb');
+                const orbIcon = document.getElementById('aiVoiceIcon');
+                const btn = document.getElementById('voicePlayPauseBtn');
+                const btnIcon = document.getElementById('voicePlayPauseIcon');
+                const btnText = document.getElementById('voicePlayPauseText');
+                const cap = document.getElementById('aiVoiceCaption');
+
+                if (captionText) cap.textContent = captionText;
+
+                if (isPlaying) {
+                    orb.classList.add('speaking');
+                    orbIcon.className = 'fa-solid fa-waveform-lines text-[10px] text-slate-950';
+                    btn.className = 'bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold px-2.5 py-1 rounded-lg transition flex items-center gap-1 shadow-sm';
+                    btnIcon.className = 'fa-solid fa-stop';
+                    btnText.textContent = 'रोकें';
+                } else {
+                    orb.classList.remove('speaking');
+                    orbIcon.className = 'fa-solid fa-volume-high text-[10px] text-slate-950';
+                    btn.className = 'bg-sky-400 hover:bg-sky-300 text-slate-950 text-[11px] font-extrabold px-2.5 py-1 rounded-lg transition flex items-center gap-1 shadow-sm';
+                    btnIcon.className = 'fa-solid fa-play';
+                    btnText.textContent = 'सुनें';
+                }
+            }
+
+            function stop() {
+                clearTimeout(watchdog);
+                speaking = false;
+                if ('speechSynthesis' in window) {
+                    try { window.speechSynthesis.cancel(); } catch (e) {}
+                }
+                updatePlayPauseUI(false);
+            }
+
+            function stopMic() {
+                if (recInstance) {
+                    try { recInstance.abort(); } catch (e) {}
+                    recInstance = null;
+                }
+                const micLabel = document.getElementById('askModalMicLabel');
+                if (micLabel) micLabel.textContent = 'माइक दबाकर बोलें';
+            }
+
+            function speak(rawText) {
+                stop();
+                stopMic();
+
+                const cleanText = cleanForSpeech(rawText);
+                if (!cleanText) return;
+
+                updatePlayPauseUI(true, cleanText);
+
+                if (!('speechSynthesis' in window)) {
+                    updatePlayPauseUI(false, cleanText);
+                    return;
+                }
+
+                const utter = new SpeechSynthesisUtterance(cleanText);
+                const voice = pickIndianVoice();
+                if (voice) utter.voice = voice;
+                utter.lang = 'hi-IN';
+                utter.rate = 1.05;
+                utter.pitch = 1.05;
+                utter.volume = 1.0;
+
+                let finished = false;
+                const finishSpeech = () => {
+                    if (finished) return;
+                    finished = true;
+                    clearTimeout(watchdog);
+                    speaking = false;
+                    updatePlayPauseUI(false, 'जानकारी पूरी हुई — दोबारा सुनने के लिए ‘सुनें’ या ‘पूछें’ दबाएं।');
+                };
+
+                speaking = true;
+                utter.onend = finishSpeech;
+                utter.onerror = finishSpeech;
+
+                const timeoutMs = Math.min(Math.max(cleanText.length * 75, 4000), 32000);
+                watchdog = setTimeout(finishSpeech, timeoutMs);
+
+                window.speechSynthesis.speak(utter);
+            }
+
+            function togglePlayPause() {
+                if (speaking) {
+                    stop();
+                } else {
+                    speak(SITE_DATA.welcomeScript);
+                }
+            }
+
+            function startSingleMicCapture() {
+                stop();
+                stopMic();
+
+                const ansBox = document.getElementById('askAnswerBox');
+                const micLabel = document.getElementById('askModalMicLabel');
+
+                if (!SpeechRec) {
+                    ansBox.textContent = 'इस ब्राउज़र में माइक उपलब्ध नहीं है — कृपया नीचे बॉक्स में लिखकर पूछें।';
+                    return;
+                }
+
+                try {
+                    const rec = new SpeechRec();
+                    recInstance = rec;
+                    rec.lang = 'hi-IN';
+                    rec.continuous = false;
+                    rec.interimResults = false;
+
+                    rec.onstart = () => {
+                        micLabel.textContent = 'सुन रहा हूँ... अब बोलें';
+                        ansBox.textContent = 'आपकी आवाज़ सुनी जा रही है...';
+                    };
+
+                    rec.onresult = (event) => {
+                        const transcript = event.results?.[0]?.[0]?.transcript?.trim();
+                        micLabel.textContent = 'माइक दबाकर बोलें';
+                        if (transcript) {
+                            answerUserQuery(transcript);
+                        }
+                    };
+
+                    rec.onerror = () => {
+                        micLabel.textContent = 'माइक दबाकर बोलें';
+                        ansBox.textContent = 'आवाज़ स्पष्ट नहीं मिली — कृपया दोबारा माइक दबाकर बोलें या नीचे लिखकर पूछें।';
+                    };
+
+                    rec.onend = () => {
+                        recInstance = null;
+                        micLabel.textContent = 'माइक दबाकर बोलें';
+                    };
+
+                    rec.start();
+                } catch (e) {
+                    micLabel.textContent = 'माइक दबाकर बोलें';
+                }
+            }
+
+            function syncTabForQuery(q) {
+                const lower = q.toLowerCase();
+                if (lower.includes('मुख्य') || lower.includes('कमल') || lower.includes('kamal') || lower.includes('रिचार्ज') || lower.includes('recharge')) {
+                    switchPage('home');
+                    return;
+                }
+                if (lower.includes('पैन') || lower.includes('pan') || lower.includes('प्रमाण') || lower.includes('पासपोर्ट')) {
+                    switchPage('services');
+                    return;
+                }
+                if (lower.includes('पीवीसी') || lower.includes('pvc') || lower.includes('कूरियर') || lower.includes('स्टोर')) {
+                    switchPage('store');
+                    return;
+                }
+                if (lower.includes('दस्तावेज़') || lower.includes('कागज़') || lower.includes('document')) {
+                    switchPage('docs');
+                }
+            }
+
+            function getLocalSmartReply(q) {
+                const lower = q.toLowerCase();
+                const hf = SITE_DATA.homeFeatured || {};
+
+                if (lower.includes('मुख्य') || lower.includes('कमल') || lower.includes('kamal')) {
+                    const docs = (hf.docs || []).map(d => d.replace(/^[✅📌•\-]\s*/, '')).join(', ');
+                    return `अभी होम पेज पर मुख्य योजना ${hf.title} चल रही है। ${hf.slogan}। कुल शुल्क ₹${hf.price} है और आवश्यक दस्तावेज़: ${docs}।`;
+                }
+                if (lower.includes('रिचार्ज') || lower.includes('recharge')) {
+                    const extra = SITE_DATA.rechargeExtraCharge ?? 10;
+                    return `होम पेज पर मोबाइल रिचार्ज फॉर्म उपलब्ध है। Airtel पर केवल प्लान राशि देय है, जबकि Jio और Vi पर ₹${extra} Extra Charge जुड़ता है। नंबर व प्लान भरकर QR से पेमेंट करें और UTR नंबर WhatsApp पर भेजें।`;
+                }
+                if (lower.includes('पैन') || lower.includes('pan')) {
+                    return `नया पैन कार्ड या सुधार करवाने का कुल शुल्क ₹170 है। इसके लिए आधार कार्ड अनिवार्य है, साथ में कोई एक सहायक दस्तावेज़ (वोटर ID या 10वीं मार्कशीट) और 2 पासपोर्ट फोटो लगते हैं।`;
+                }
+                if (lower.includes('पीवीसी') || lower.includes('pvc') || lower.includes('कूरियर')) {
+                    return `प्लास्टिक PVC कार्ड दुकान से ₹80 में और पूरे उत्तर प्रदेश या अन्य राज्यों में कूरियर सहित ₹130 में घर तक भेजा जाता है। बुकिंग कर 12-अंक का UTR नंबर डालें और WhatsApp ${SITE_DATA.whatsapp} पर कार्ड PDF व पूरा पता भेजें।`;
+                }
+
+                for (const list of Object.values(SITE_DATA.catalog)) {
+                    for (const item of list) {
+                        const keywords = item.title.toLowerCase().split(/\s+/).filter(w => w.length >= 3);
+                        if (keywords.some(w => lower.includes(w))) {
+                            return `${item.title} का कुल शुल्क ${item.priceLabel} है। ${item.desc} आवश्यक विवरण: ${item.items.join(', ')}।`;
+                        }
+                    }
+                }
+
+                return `हिमांशु कंप्यूटर, सुहास, कोरांव में ${hf.title} ₹${hf.price} में, पैन कार्ड ₹170 में, आय-जाति-निवास ₹90 में, मोबाइल रिचार्ज और PVC कार्ड कूरियर ₹130 में उपलब्ध है। अधिक जानकारी के लिए WhatsApp ${SITE_DATA.whatsapp} पर संपर्क करें।`;
+            }
+
+            async function answerUserQuery(userQuery) {
+                const token = ++queryToken;
+                stop();
+                stopMic();
+                syncTabForQuery(userQuery);
+
+                const ansBox = document.getElementById('askAnswerBox');
+                ansBox.textContent = `“${userQuery}” — जानकारी तैयार की जा रही है...`;
+
+                if (SITE_DATA.aiApiKey) {
+                    const hf = SITE_DATA.homeFeatured || {};
+                    const catalogLines = [
+                        `[Home Featured] ${hf.title} | Fee: ₹${hf.price} | Slogan: ${hf.slogan} | Docs: ${(hf.docs || []).join(', ')}`
+                    ];
+                    for (const [cat, list] of Object.entries(SITE_DATA.catalog)) {
+                        list.forEach(i => catalogLines.push(`[${cat}] ${i.title} | Fee: ${i.priceLabel} | Details: ${i.items.join(', ')}`));
+                    }
+                    const sysPrompt = `You are the Hindi assistant for "${SITE_DATA.shopName}" (Suhas, Koraon, Prayagraj, UP; WhatsApp: ${SITE_DATA.whatsapp}). Answer strictly from the catalog below in 2 to 3 clear Hindi sentences. State only final fees shown.
+${catalogLines.join('\n')}`;
+
+                    try {
+                        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(SITE_DATA.aiApiKey)}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                contents: [{ parts: [{ text: userQuery }] }],
+                                systemInstruction: { parts: [{ text: sysPrompt }] }
+                            })
+                        });
+                        const data = await res.json();
+                        if (token !== queryToken) return;
+                        const aiReply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+                        if (aiReply) {
+                            ansBox.textContent = aiReply;
+                            speak(aiReply);
+                            return;
+                        }
+                    } catch (e) {}
+                }
+
+                if (token !== queryToken) return;
+                const localReply = getLocalSmartReply(userQuery);
+                ansBox.textContent = localReply;
+                speak(localReply);
+            }
+
+            function initGreetingOnLoad() {
+                let started = false;
+                const triggerWelcome = () => {
+                    if (started) return;
+                    started = true;
+                    pickIndianVoice();
+                    speak(SITE_DATA.welcomeScript);
+                };
+
+                setTimeout(triggerWelcome, 350);
+
+                const onFirstInteraction = () => {
+                    if (!started) triggerWelcome();
+                    document.removeEventListener('pointerdown', onFirstInteraction);
+                    document.removeEventListener('keydown', onFirstInteraction);
+                };
+                document.addEventListener('pointerdown', onFirstInteraction);
+                document.addEventListener('keydown', onFirstInteraction);
+            }
+
+            return {
+                speak,
+                stop,
+                stopMic,
+                togglePlayPause,
+                startSingleMicCapture,
+                answerUserQuery,
+                initGreetingOnLoad
+            };
+        })();
+
+        // =====================================================================
+        // 9. BOOT APPLICATION
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAllUI();
+            AiVoiceEngine.initGreetingOnLoad();
+        });
+    </script>
+</body>
+</html>
